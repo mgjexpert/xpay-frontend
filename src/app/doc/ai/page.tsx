@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Bot, Braces, CreditCard, ExternalLink, QrCode, ShieldCheck } from "lucide-react";
 import { CodeBlock } from "@/app/doc/doc-client";
+import { API_DOMAIN } from "@/config/api";
 
 export const metadata: Metadata = {
   title: "Integrar XPayments com IA | Developer Docs",
@@ -15,7 +16,7 @@ OBJETIVO
 Implementar PIX S2S usando exclusivamente o backend da aplicação.
 
 CONTRATO XPAYMENTS
-- Base URL: https://api.xpayments.digital
+- Base URL: ${API_DOMAIN}
 - Endpoint: POST /api/v1/payments/charge
 - Autenticação server-side: x-api-key: process.env.XPAYMENTS_API_KEY
 - Nunca expor xp_live_* ou xp_test_* no browser.
@@ -60,7 +61,7 @@ OBJETIVO
 Criar sessões de checkout no backend e enviar o comprador para o Checkout XPayments, mantendo credenciais privadas no servidor.
 
 CONTRATO
-- Base URL: https://api.xpayments.digital
+- Base URL: ${API_DOMAIN}
 - Criar sessão: POST /api/v1/checkout/session
 - Página de pagamento: https://checkout.xpayments.digital/pay/{sessionId}
 - API Key XPayments é server-side e pertence a uma Store.
@@ -87,7 +88,7 @@ OBJETIVO
 Manter Stripe Payment Intents/Stripe.js/Payment Element, mas criar e gerir PaymentIntents através da XPayments.
 
 SERVER-SIDE
-- Base relay: https://api.xpayments.digital/api/stripe/v1
+- Base relay: ${API_DOMAIN}/api/stripe/v1
 - Server key: XPAYMENTS_API_KEY = xp_test_* ou xp_live_* da Store.
 - Nunca expor xp_* no browser.
 - POST /payment_intents
@@ -122,7 +123,7 @@ Não uses diretamente sk_test_* ou sk_live_* do provider: essas credenciais fís
 const universalPrompt = `Analisa este repositório e escolhe a superfície XPayments mais adequada sem misturar contratos:
 
 A) PIX / métodos bancários com checkout próprio -> Native S2S
-   POST https://api.xpayments.digital/api/v1/payments/charge
+   POST ${API_DOMAIN}/api/v1/payments/charge
 
 B) Checkout provider-neutral gerido -> Checkout XPay
    POST https://api.xpayments.digital/api/v1/checkout/session

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { API_DOMAIN } from "@/config/api";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const createSession = `curl -X POST \\
-  https://api.xpayments.digital/api/v1/checkout/session \\
+  ${API_DOMAIN}/api/v1/checkout/session \\
   -H "Authorization: Bearer xp_test_xxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -90,7 +91,7 @@ export default function CheckoutDocsPage() {
             <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Checkout Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
-            <a href="https://api.xpayments.digital/api/health" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
+            <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
             <PrintButton />
           </div>
         </div>
@@ -152,7 +153,7 @@ export default function CheckoutDocsPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">04 · Estado</p>
             <h2 className="mt-2 text-2xl font-semibold text-white">Consultar CheckoutSession</h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-400">A página Checkout acompanha o estado, mas o Merchant também pode consultar a sessão pelo backend.</p>
-            <div className="mt-6"><CodeBlock code={`GET https://api.xpayments.digital/api/v1/checkout/session/{sessionId}`} /></div>
+            <div className="mt-6"><CodeBlock code={`GET ${API_DOMAIN}/api/v1/checkout/session/{sessionId}`} /></div>
             <div className="mt-5"><CodeBlock code={`{
   "success": true,
   "data": {

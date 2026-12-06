@@ -1,3 +1,4 @@
+import { API_DOMAIN } from "@/config/api";
 import type {
   AdminMerchant,
   AnalyticsOverview,
@@ -446,7 +447,7 @@ export const mockSystemHealth: SystemHealth = {
 
 // SDK code snippets
 export const sdkSnippets: Record<string, string> = {
-  curl: `curl https://api.xpayments.digital/api/v1/payments \\
+  curl: `curl ${API_DOMAIN}/api/v1/payments \\
   -H "Authorization: Bearer xp_live_9f2a4c1b" \\
   -H "Content-Type: application/json" \\
   -d '{

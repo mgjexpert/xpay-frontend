@@ -45,7 +45,7 @@ import type {
 /**
  * XPayments API surface — aligned with API Contract v3.1.
  *
- * Base URL: https://api.xpayments.digital/api/v1 (NEXT_PUBLIC_API_URL)
+ * Base URL: from NEXT_PUBLIC_API_URL (see src/config/index.ts)
  * Routes are RELATIVE (no leading slash).
  *
  * Envelope:

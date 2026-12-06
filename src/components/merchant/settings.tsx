@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { API_BASE_URL } from "@/config/api";
 import {
   Building2, ShieldCheck, Code2, Bell, CreditCard, ScrollText,
   Lock, Check, Info, Loader2, AlertTriangle,
@@ -178,9 +179,7 @@ function SecurityTab() {
 }
 
 function ApiTab() {
-  const [baseUrl] = React.useState(
-    process.env.NEXT_PUBLIC_API_URL || "https://api.xpayments.digital/api/v1"
-  );
+  const [baseUrl] = React.useState(API_BASE_URL);
 
   const copy = (text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

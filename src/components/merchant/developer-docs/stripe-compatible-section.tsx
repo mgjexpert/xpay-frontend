@@ -1,5 +1,6 @@
 "use client";
 
+import { API_DOMAIN } from "@/config/api";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,7 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "./code-block";
 
-const createIntent = `curl https://api.xpayments.digital/api/stripe/v1/payment_intents \\
+const createIntent = `curl ${API_DOMAIN}/api/stripe/v1/payment_intents \\
   -u "xp_test_xxxxxxxxx:" \\
   -H "Content-Type: application/x-www-form-urlencoded" \\
   -H "Idempotency-Key: order-12345-payment-1" \\
@@ -38,7 +39,7 @@ body.set("automatic_payment_methods[enabled]", "true");
 body.set("metadata[merchant_reference]", "order-12345");
 
 const response = await fetch(
-  "https://api.xpayments.digital/api/stripe/v1/payment_intents",
+  "${API_DOMAIN}/api/stripe/v1/payment_intents",
   {
     method: "POST",
     headers: {

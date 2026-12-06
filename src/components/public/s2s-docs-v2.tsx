@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { API_DOMAIN } from "@/config/api";
 import {
   ArrowLeft,
   CircleAlert,
@@ -16,10 +17,10 @@ import {
 import { XSymbol } from "@/components/shared/x-symbol";
 import { CodeBlock, PrintButton } from "@/app/doc/doc-client";
 
-const BASE_URL = "https://api.xpayments.digital/api/v1";
+const BASE_URL = `${API_DOMAIN}/api/v1`;
 
 const curlExample = `curl -X POST \\
-  https://api.xpayments.digital/api/v1/payments/charge \\
+  ${API_DOMAIN}/api/v1/payments/charge \\
   -H "Authorization: Bearer xp_test_xxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -37,7 +38,7 @@ const curlExample = `curl -X POST \\
   }'`;
 
 const nodeExample = `const response = await fetch(
-  "https://api.xpayments.digital/api/v1/payments/charge",
+  "${API_DOMAIN}/api/v1/payments/charge",
   {
     method: "POST",
     headers: {
@@ -66,7 +67,7 @@ if (!response.ok) throw new Error(payment?.error?.code ?? "PAYMENT_ERROR");
 console.log(payment);`;
 
 const pixCurl = `curl -X POST \\
-  https://api.xpayments.digital/api/v1/payments/charge \\
+  ${API_DOMAIN}/api/v1/payments/charge \\
   -H "x-api-key: xp_live_xxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -159,7 +160,7 @@ export default function S2SDocsV2() {
             <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">S2S Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
-            <a href="https://api.xpayments.digital/api/health" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
+            <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
             <PrintButton />
           </div>
         </div>

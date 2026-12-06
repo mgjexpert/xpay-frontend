@@ -2,6 +2,7 @@
 
 import { ShieldCheck } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { API_DOMAIN } from "@/config/api";
 import {
   DocSection,
   InlineCode,
@@ -46,7 +47,7 @@ export function AuthSection() {
       <CodeBlock
         lang="bash"
         code={`curl -X GET \\
-  https://api.xpayments.digital/api/v1/payments/tx_a1b2c3d4 \\
+  ${API_DOMAIN}/api/v1/payments/tx_a1b2c3d4 \\
   -H "Authorization: Bearer xp_live_xxxxxxxxx" \\
   -H "Content-Type: application/json"`}
       />

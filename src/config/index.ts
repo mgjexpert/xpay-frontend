@@ -163,5 +163,6 @@ export const COUNTRY_LIST = [
 ];
 
 export const APP_NAME = "XPayments";
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.xpayments.digital/api/v1";
+
+// API endpoint constants live in ./api (RSC-safe, zero imports).
+export { API_BASE_URL, API_DOMAIN } from './api';

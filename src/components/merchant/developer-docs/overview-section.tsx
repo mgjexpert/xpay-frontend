@@ -4,6 +4,7 @@ import * as React from "react";
 import { BookOpen, Terminal, ArrowRight, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { DocSection, InlineCode, Callout, StatusBadge, CodeBlockMulti, buildSnippets, SubHeading } from "./code-block";
+import { API_DOMAIN } from "@/config/api";
 
 const QUICK_STEPS = [
   { step: 1, text: "Obter API Key no painel da Store" },
@@ -140,13 +141,13 @@ export function OverviewSection() {
           <Terminal className="h-4 w-4 text-primary" />
           <div>
             <p className="text-xs font-medium text-foreground">Ambiente de Produção</p>
-            <InlineCode>https://api.xpayments.digital/api/v1</InlineCode>
+            <InlineCode>API_DOMAIN + "/api/v1</InlineCode>
           </div>
         </div>
       </Card>
 
       <Callout variant="info" title="Versão da API">
-        Todas as requisições são feitas para <InlineCode>/api/v1</InlineCode>. A versão v1 está em estado <strong>Stable</strong> e mantém compatibilidade retroativa. O endpoint base é <InlineCode>https://api.xpayments.digital</InlineCode>.
+        Todas as requisições são feitas para <InlineCode>/api/v1</InlineCode>. A versão v1 está em estado <strong>Stable</strong> e mantém compatibilidade retroativa. O endpoint base é <InlineCode>API_DOMAIN + "</InlineCode>.
       </Callout>
 
       <Callout variant="warning" title="Ambiente de Teste">

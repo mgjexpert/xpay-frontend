@@ -2,6 +2,7 @@
 
 import { Activity } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { API_DOMAIN } from "@/config/api";
 import {
   DocSection,
   InlineCode,
@@ -29,7 +30,7 @@ export function StatusSection() {
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <StatusBadge variant="available">API v1 Stable</StatusBadge>
           <span className="text-xs text-muted-foreground">
-            Endpoint: <InlineCode>https://api.xpayments.digital</InlineCode>
+            Endpoint: <InlineCode>API_DOMAIN + "</InlineCode>
           </span>
         </div>
         <p className="text-sm text-muted-foreground">

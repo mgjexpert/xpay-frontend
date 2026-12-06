@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Bot, CheckCircle2, KeyRound, QrCode, ShieldCheck, Webhook } from "lucide-react";
 import { CodeBlock } from "@/app/doc/doc-client";
+import { API_DOMAIN } from "@/config/api";
 
 export const metadata: Metadata = {
   title: "PIX API S2S | XPayments Developer Docs",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const request = `curl -X POST \\
-  https://api.xpayments.digital/api/v1/payments/charge \\
+  ${API_DOMAIN}/api/v1/payments/charge \\
   -H "x-api-key: xp_live_xxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -59,7 +60,7 @@ const node = `const payload = {
   },
 };
 
-const r = await fetch("https://api.xpayments.digital/api/v1/payments/charge", {
+const r = await fetch("${API_DOMAIN}/api/v1/payments/charge", {
   method: "POST",
   headers: {
     "x-api-key": process.env.XPAYMENTS_API_KEY!,
@@ -121,7 +122,7 @@ export default function PixDocsPage() {
 
         <section className="mt-12 rounded-[28px] border border-violet-500/20 bg-violet-500/[0.06] p-6 sm:p-8"><Bot className="h-6 w-6 text-violet-500" /><h2 className="mt-4 text-2xl font-bold">Quer que uma IA implemente isto no seu projeto?</h2><p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">Abra o guia de integração com IA, copie o prompt PIX e cole no ChatGPT, Claude, Gemini, Cursor, Z.AI ou outro agente que esteja a desenvolver o seu checkout.</p><Link href="/doc/ai#pix" className="mt-5 inline-flex rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-black">Copiar prompt de integração PIX →</Link></section>
 
-        <footer className="mt-14 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-zinc-800">XPayments · PIX S2S · https://api.xpayments.digital/api/v1/payments/charge</footer>
+        <footer className="mt-14 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-zinc-800">XPayments · PIX S2S · API_DOMAIN + ""/api/v1/payments/charge</footer>
       </div>
     </main>
   );

@@ -5,6 +5,7 @@ import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { API_DOMAIN } from "@/config/api";
 
 export type CodeSnippet = {
   lang: string;
@@ -90,7 +91,7 @@ export function CodeBlockMulti({ snippets }: CodeBlockMultiProps) {
 
 /* ---------- Shared snippet builders ---------- */
 
-const BASE_URL = "https://api.xpayments.digital/api/v1";
+const BASE_URL = `${API_DOMAIN}/api/v1`;
 
 export function curlSnippet(
   endpoint: string,

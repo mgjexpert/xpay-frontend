@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { API_DOMAIN } from "@/config/api";
 import {
   ArrowRight,
   BadgeCheck,
@@ -21,10 +22,10 @@ import {
 import { XSymbol } from "@/components/shared/x-symbol";
 import { CodeBlock, PrintButton } from "@/app/doc/doc-client";
 
-const BASE_URL = "https://api.xpayments.digital/api/v1";
+const BASE_URL = `${API_DOMAIN}/api/v1`;
 
 const quickCurl = `curl -X POST \\
-  https://api.xpayments.digital/api/v1/payments/charge \\
+  ${API_DOMAIN}/api/v1/payments/charge \\
   -H "Authorization: Bearer xp_test_xxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -43,7 +44,7 @@ const quickCurl = `curl -X POST \\
 
 const nodeExample = [
   "const response = await fetch(",
-  "  \"https://api.xpayments.digital/api/v1/payments/charge\",",
+  "  \"" + API_DOMAIN + "/api/v1/payments/charge\",",
   "  {",
   "    method: \"POST\",",
   "    headers: {",
@@ -269,7 +270,7 @@ export default function S2SDocsPage() {
             <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
-            <a href="https://api.xpayments.digital/api/health" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
+            <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
             <PrintButton />
           </div>
         </div>
@@ -363,7 +364,7 @@ export default function S2SDocsPage() {
           <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 sm:flex-row sm:items-center sm:justify-between"><div><div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-blue-400" /><p className="text-sm font-semibold text-white">Fluxo recomendado</p></div><p className="mt-2 text-sm text-slate-400">Comece numa Store Sandbox e mova o mesmo contrato para uma Store Live após validação.</p></div><a href="#quickstart" className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">Voltar ao Quickstart <ArrowRight className="h-4 w-4" /></a></div>
         </section>
 
-        <footer className="border-t border-white/10 py-8 text-xs text-slate-500"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 XPayments · Developer Documentation</p><div className="flex flex-wrap gap-4"><a href="https://api.xpayments.digital/api/health" target="_blank" rel="noreferrer" className="hover:text-slate-300">API Health</a><a href="/docs/xpayments-api-s2s-guide.html" className="hover:text-slate-300">Guia HTML</a><Link href="/support" className="hover:text-slate-300">Support</Link></div></div></footer>
+        <footer className="border-t border-white/10 py-8 text-xs text-slate-500"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 XPayments · Developer Documentation</p><div className="flex flex-wrap gap-4"><a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hover:text-slate-300">API Health</a><a href="/docs/xpayments-api-s2s-guide.html" className="hover:text-slate-300">Guia HTML</a><Link href="/support" className="hover:text-slate-300">Support</Link></div></div></footer>
       </div>
     </main>
   );
