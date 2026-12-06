@@ -126,11 +126,11 @@ A) PIX / métodos bancários com checkout próprio -> Native S2S
    POST ${API_DOMAIN}/api/v1/payments/charge
 
 B) Checkout provider-neutral gerido -> Checkout XPay
-   POST https://api.xpayments.digital/api/v1/checkout/session
-   https://checkout.xpayments.digital/pay/{sessionId}
+   POST ${API_DOMAIN}/api/v1/checkout/session
+   https://checkout.<your-domain>/pay/{sessionId}
 
 C) Projeto já integrado com Stripe Payment Intents/Elements -> Stripe-compatible
-   https://api.xpayments.digital/api/stripe/v1
+   ${API_DOMAIN}/api/stripe/v1
 
 SEGURANÇA
 - xp_test_* / xp_live_*: server-side only.
