@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 36" fill="none" role="img" aria-label="SEPA">
+  <title>SEPA</title>
+  <rect x="2" y="5" width="92" height="26" rx="5" fill="#003399" />
+  <circle cx="17" cy="18" r="7.5" stroke="#FFCC00" stroke-width="1.5" stroke-dasharray="1.8 2.1" />
+  <text x="31" y="22.5" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.06em" fill="#FFFFFF">SEPA</text>
+</svg>

@@ -257,7 +257,7 @@ export default function LandingPage() {
             <XPayLogo variant="full" size="sm" />
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.label}
@@ -269,7 +269,7 @@ export default function LandingPage() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <LanguageSwitcher />
             {mounted && (
               <Button
@@ -291,7 +291,7 @@ export default function LandingPage() {
             </Button>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             {mounted && (
               <Button
                 variant="ghost"
@@ -321,7 +321,7 @@ export default function LandingPage() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: EASE_ARCH }}
-              className="overflow-hidden border-t border-border bg-card md:hidden"
+              className="overflow-hidden border-t border-border bg-card lg:hidden"
             >
               <div className="flex flex-col gap-1 px-4 py-4">
                 {NAV_ITEMS.map((item) => (
