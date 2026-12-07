@@ -300,7 +300,7 @@ function StoreManager({ store, open, onOpenChange }: { store: StoreControlItem |
         <div className="border-t border-border/60 pt-4">
           {integration.webhookManagement === "PROVIDER_DIRECT" ? (
             <ObservedWebhookManager store={store} />
-          ) : integration.processingMode === "ORCHESTRATED" || integration.webhookManagement === "XPAYMENTS" ? (
+          ) : integration.processingMode === "ORCHESTRATED" || integration.webhookManagement === "XPAYMENTS" || integration.webhookManagement === "XPAY" ? (
             <OrchestratedStoreApiKeys store={store} />
           ) : (
             <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4 text-sm">
@@ -345,23 +345,23 @@ function OrchestratedStoreApiKeys({ store }: { store: StoreControlItem }) {
   const revealMutation = useMutation({
     mutationFn: (id: string) => xpApi.apiKeys.reveal(id),
     onSuccess: (data) => setRevealed({ id: data.id, value: data.fullKey }),
-    onError: (error: { message?: string }) => toast.error(error?.message || "API key XPAYMENTS indisponível"),
+    onError: (error: { message?: string }) => toast.error(error?.message || "API key XPay Expert indisponível"),
   });
 
   const copy = async (value: string) => {
     await navigator.clipboard.writeText(value);
-    toast.success("API key XPAYMENTS copiada");
+    toast.success("API key XPay Expert copiada");
   };
 
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="flex items-center gap-2 text-sm font-semibold"><KeyRound className="h-4 w-4 text-violet-300" /> XPAYMENTS API Keys</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Store ORCHESTRATED: apenas credenciais XPAYMENTS são apresentadas. Credenciais Stripe não são expostas.</p>
+        <h3 className="flex items-center gap-2 text-sm font-semibold"><KeyRound className="h-4 w-4 text-violet-300" /> XPay Expert API Keys</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Store ORCHESTRATED: apenas credenciais XPay Expert são apresentadas. Credenciais Stripe não são expostas.</p>
       </div>
 
       {isLoading ? <Skeleton className="h-20 w-full" /> : keys.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border/60 p-4 text-xs text-muted-foreground">Nenhuma API Key XPAYMENTS associada a esta Store.</div>
+        <div className="rounded-lg border border-dashed border-border/60 p-4 text-xs text-muted-foreground">Nenhuma API Key XPay Expert associada a esta Store.</div>
       ) : keys.map((key) => {
         const full = revealed?.id === key.id ? revealed.value : null;
         return (
@@ -481,7 +481,7 @@ function ObservedWebhookManager({ store }: { store: StoreControlItem }) {
         <div className="space-y-3">
           <div className="space-y-1.5">
             <Label>HTTPS endpoint</Label>
-            <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://merchant.example/webhooks/xpayments" />
+            <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://merchant.example/webhooks/XPay Expert" />
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {OBSERVED_STRIPE_EVENTS.map(([id, label]) => (
@@ -491,7 +491,7 @@ function ObservedWebhookManager({ store }: { store: StoreControlItem }) {
               </label>
             ))}
           </div>
-          <p className="text-[10px] text-muted-foreground">10 eventos Stripe nativos. Eventos internos XPAYMENTS, como wallet.updated, não são provisionados diretamente numa Store OBSERVED.</p>
+          <p className="text-[10px] text-muted-foreground">10 eventos Stripe nativos. Eventos internos XPay Expert, como wallet.updated, não são provisionados diretamente numa Store OBSERVED.</p>
           <div className="flex justify-end gap-2">
             {editing && <Button size="sm" variant="outline" onClick={cancelEdit}>Cancelar</Button>}
             <Button

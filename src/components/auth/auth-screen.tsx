@@ -18,7 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { useT } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
-import { XSymbol } from "@/components/shared/x-symbol";
+import { XPayLogo } from "@/components/brand/XPayLogo";
 import { xpApi } from "@/lib/api/xpApi";
 import { cn } from "@/lib/utils";
 
@@ -61,8 +61,7 @@ function BrandedPanel() {
       />
       <div className="relative z-10 flex flex-col justify-between p-12">
         <div className="flex items-center gap-2.5">
-          <XSymbol className="h-9 w-9" />
-          <span className="text-lg font-semibold tracking-tight">XPayments</span>
+          <XPayLogo variant="full" size="md" />
         </div>
         <div className="max-w-md">
           <motion.h2
@@ -106,7 +105,7 @@ function BrandedPanel() {
           </div>
         </div>
         <div className="flex items-center gap-6 text-xs text-muted-foreground">
-          <span>© 2026 XPayments, Inc.</span>
+          <span>© 2026 XPay Expert</span>
           <span>·</span>
           <span>Security</span>
           <span>·</span>
@@ -232,8 +231,7 @@ export function AuthScreen() {
         >
           {/* Mobile logo */}
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <XSymbol className="h-8 w-8" />
-            <span className="text-lg font-semibold">XPayments</span>
+            <XPayLogo variant="full" size="sm" />
           </div>
 
           <div className="mb-6 flex items-center justify-between">

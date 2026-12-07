@@ -8,7 +8,7 @@ import { API_BASE_URL } from "@/config";
 import { getMemToken, getMemRefresh, registerLogoutHandler } from "@/stores/auth";
 
 /**
- * XPayments API client v2.
+ * XPay Expert API client v2.
  * Uses in-memory token cache from auth store (no direct localStorage access).
  * 401 interceptor: single-flight session recovery, no loops.
  */

@@ -15,11 +15,11 @@ import { CodeBlock, PrintButton } from "@/app/doc/doc-client";
 import { XSymbol } from "@/components/shared/x-symbol";
 
 export const metadata: Metadata = {
-  title: "XPayments Checkout XPay — Hosted & Embedded",
+  title: "XPay Expert Checkout XPay — Hosted & Embedded",
   description:
-    "Crie CheckoutSessions XPayments e integre o checkout por Redirect/Hosted, iframe ou SDK, usando o mesmo core financeiro, Store, routing e webhooks.",
+    "Crie CheckoutSessions XPay Expert e integre o checkout por Redirect/Hosted, iframe ou SDK, usando o mesmo core financeiro, Store, routing e webhooks.",
   alternates: {
-    canonical: "https://xpayments.digital/doc/checkout",
+    canonical: "https://xpay.expert/doc/checkout",
   },
 };
 
@@ -45,15 +45,15 @@ const createResponse = `{
   "success": true,
   "data": {
     "sessionId": "3cb4c392-f084-4778-97cc-a733921c8c6c",
-    "checkoutUrl": "https://checkout.xpayments.digital/pay/3cb4c392-f084-4778-97cc-a733921c8c6c",
-    "embedUrl": "https://checkout.xpayments.digital/embed/3cb4c392-f084-4778-97cc-a733921c8c6c",
+    "checkoutUrl": "https://checkout.xpay.expert/pay/3cb4c392-f084-4778-97cc-a733921c8c6c",
+    "embedUrl": "https://checkout.xpay.expert/embed/3cb4c392-f084-4778-97cc-a733921c8c6c",
     "expiresAt": "2026-09-08T03:20:27.233Z"
   }
 }`;
 
-const sdkExample = `<script src="https://checkout.xpayments.digital/xpay.js"></script>
+const sdkExample = `<script src="https://checkout.xpay.expert/xpay.js"></script>
 <script>
-  XPayments.open({
+  XPay Expert.open({
     sessionId: "3cb4c392-f084-4778-97cc-a733921c8c6c",
     theme: "light",
     closeOnBackdrop: true,
@@ -68,8 +68,8 @@ const sdkExample = `<script src="https://checkout.xpayments.digital/xpay.js"></s
 </script>`;
 
 const iframeExample = `<iframe
-  src="https://checkout.xpayments.digital/embed/3cb4c392-f084-4778-97cc-a733921c8c6c?parent_origin=https%3A%2F%2Fmerchant.example"
-  title="XPayments Checkout"
+  src="https://checkout.xpay.expert/embed/3cb4c392-f084-4778-97cc-a733921c8c6c?parent_origin=https%3A%2F%2Fmerchant.example"
+  title="XPay Expert Checkout"
   allow="payment *"
   referrerpolicy="strict-origin-when-cross-origin"
   style="width:100%;height:760px;border:0"
@@ -88,7 +88,7 @@ export default function CheckoutDocsPage() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link href="/doc" className="flex items-center gap-2.5">
             <XSymbol className="h-8 w-8" />
-            <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Checkout Developer Docs</p></div>
+            <div><p className="text-sm font-semibold text-white">XPay Expert</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Checkout Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
             <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
@@ -106,7 +106,7 @@ export default function CheckoutDocsPage() {
               <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300">SDK 1.0</span>
             </div>
             <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">Checkout XPay<span className="block text-cyan-400">Hosted, iframe ou SDK</span></h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">O Merchant cria uma CheckoutSession no seu backend. A XPayments devolve uma URL Hosted e uma URL Embedded, ambas ligadas à mesma Store, routing, GatewayVault, Transaction, ledger e webhooks.</p>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">O Merchant cria uma CheckoutSession no seu backend. A XPay Expert devolve uma URL Hosted e uma URL Embedded, ambas ligadas à mesma Store, routing, GatewayVault, Transaction, ledger e webhooks.</p>
           </div>
           <Panel>
             <div className="flex items-center gap-2 text-sm font-medium text-white"><CheckCircle2 className="h-4 w-4 text-emerald-300" /> Fluxo certificado</div>
@@ -144,8 +144,8 @@ export default function CheckoutDocsPage() {
 
           <section className="border-t border-white/10 pt-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">03 · SDK</p>
-            <h2 className="mt-2 text-2xl font-semibold text-white">Modal XPayments</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-400">O SDK atual expõe <code className="text-cyan-200">window.XPayments.open()</code>. O callback de sucesso serve para UX; o backend do Merchant deve continuar a confirmar o pedido por webhook/Transaction.</p>
+            <h2 className="mt-2 text-2xl font-semibold text-white">Modal XPay Expert</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-400">O SDK atual expõe <code className="text-cyan-200">window.XPay Expert.open()</code>. O callback de sucesso serve para UX; o backend do Merchant deve continuar a confirmar o pedido por webhook/Transaction.</p>
             <div className="mt-6"><CodeBlock code={sdkExample} /></div>
           </section>
 
@@ -176,7 +176,7 @@ export default function CheckoutDocsPage() {
             <h2 className="mt-2 text-2xl font-semibold text-white">O browser não é a fonte financeira</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               <Panel><Webhook className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Webhook Merchant</p><p className="mt-2 text-xs leading-5 text-slate-400">Método recomendado para atualizar o pedido no backend.</p></Panel>
-              <Panel><ShieldCheck className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Transaction succeeded</p><p className="mt-2 text-xs leading-5 text-slate-400">Estado financeiro persistido pela XPayments.</p></Panel>
+              <Panel><ShieldCheck className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Transaction succeeded</p><p className="mt-2 text-xs leading-5 text-slate-400">Estado financeiro persistido pela XPay Expert.</p></Panel>
               <Panel><KeyRound className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">API Key server-side</p><p className="mt-2 text-xs leading-5 text-slate-400">Nunca coloque xp_test_/xp_live_ no browser ou no bundle frontend.</p></Panel>
             </div>
             <div className="mt-5 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-5 text-sm leading-6 text-amber-100">

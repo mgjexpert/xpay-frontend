@@ -43,7 +43,7 @@ import type {
 } from "@/types";
 
 /**
- * XPayments API surface — aligned with API Contract v3.1.
+ * XPay Expert API surface — aligned with API Contract v3.1.
  *
  * Base URL: from NEXT_PUBLIC_API_URL (see src/config/index.ts)
  * Routes are RELATIVE (no leading slash).
@@ -60,6 +60,15 @@ import type {
 
 // ---- Auth ----
 
+function normalizeUserRole(rawRole?: string | null, email?: string | null): "admin" | "merchant" {
+  const r = (rawRole || "").trim().toLowerCase();
+  const e = (email || "").trim().toLowerCase();
+  if (r === "admin" || r === "superadmin" || r === "super_admin" || e === "admin@xpay.expert") {
+    return "admin";
+  }
+  return "merchant";
+}
+
 function mapEnvelopeToSession(envelope: AuthEnvelope, email: string): AuthSession {
   if (!envelope.success || !envelope.data) {
     throw {
@@ -69,11 +78,12 @@ function mapEnvelopeToSession(envelope: AuthEnvelope, email: string): AuthSessio
     };
   }
   const { token, merchant } = envelope.data;
+  const resolvedEmail = merchant.email || email;
   const user: User = {
     id: merchant.id,
     name: merchant.name,
-    email: merchant.email || email,
-    role: "merchant",
+    email: resolvedEmail,
+    role: normalizeUserRole(merchant.role, resolvedEmail),
     merchantId: merchant.id,
   };
   return {
@@ -85,7 +95,7 @@ function mapEnvelopeToSession(envelope: AuthEnvelope, email: string): AuthSessio
 }
 
 export const auth = {
-  /** POST auth/login — v3.1: { token, merchant: { id, name, email } } */
+  /** POST auth/login — v3.1: { token, merchant: { id, name, email, role? } } */
   login: async (email: string, password: string, remember = false): Promise<AuthSession> => {
     const envelope = await request<AuthEnvelope>({
       url: "auth/login",
@@ -107,7 +117,13 @@ export const auth = {
     request<{ success: boolean; message?: string }>({ url: "auth/forgot", method: "POST", data: { email } }),
   reset: (token: string, password: string) =>
     request<{ success: boolean; message?: string }>({ url: "auth/reset", method: "POST", data: { token, password } }),
-  me: () => requestData<User>({ url: "auth/me", method: "GET" }),
+  me: async (): Promise<User> => {
+    const raw = await requestData<User & { role?: string }>({ url: "auth/me", method: "GET" });
+    return {
+      ...raw,
+      role: normalizeUserRole(raw?.role, raw?.email),
+    };
+  },
   logout: () =>
     request<{ success: boolean }>({ url: "auth/logout", method: "POST" }).catch(() => {}),
 };
@@ -264,10 +280,47 @@ export const kyc = {
 
 // ---- Admin ----
 export const admin = {
+  overview: () =>
+    requestData<Record<string, unknown>>({ url: "admin/overview", method: "GET" }),
   treasury: () => requestData<TreasuryOverview>({ url: "admin/treasury/overview", method: "GET" }),
-  merchants: () => requestData<AdminMerchant[]>({ url: "admin/merchants", method: "GET" }),
-  setMerchantStatus: (id: string, status: AdminMerchant["status"]) =>
-    requestData<{ ok: boolean }>({ url: `admin/merchants/${id}/status`, method: "POST", data: { status } }),
+  merchants: async (): Promise<AdminMerchant[]> => {
+    const res = await requestData<
+      AdminMerchant[] | { merchants?: AdminMerchant[]; items?: AdminMerchant[] }
+    >({ url: "admin/merchants", method: "GET" });
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.merchants)) return res.merchants;
+    if (res && Array.isArray(res.items)) return res.items;
+    return [];
+  },
+  updateMerchant: (id: string, payload: Record<string, unknown>) =>
+    requestData<Record<string, unknown>>({ url: `admin/merchants/${id}`, method: "PATCH", data: payload }),
+  setMerchantStatus: async (id: string, status: AdminMerchant["status"]) => {
+    try {
+      return await requestData<{ ok?: boolean }>({
+        url: `admin/merchants/${id}`,
+        method: "PATCH",
+        data: { status: status.toUpperCase() },
+      });
+    } catch {
+      return requestData<{ ok?: boolean }>({
+        url: `admin/merchants/${id}/status`,
+        method: "POST",
+        data: { status },
+      });
+    }
+  },
+  transactions: (params: Record<string, unknown> = {}) =>
+    requestData<Record<string, unknown>>({ url: "admin/transactions", method: "GET", params }),
+  wallets: () =>
+    requestData<Record<string, unknown>>({ url: "admin/wallets", method: "GET" }),
+  releaseSettlements: (payload: { movementIds?: string[]; walletId?: string; merchantId?: string }) =>
+    requestData<{ releasedCount: number; releasedAmount: number; affectedWallets?: string[] }>({
+      url: "admin/settlements/release",
+      method: "POST",
+      data: payload,
+    }),
+  gateways: () =>
+    requestData<Record<string, unknown>>({ url: "admin/gateways", method: "GET" }),
   kycQueue: () => requestData<KycReview[]>({ url: "admin/kyc", method: "GET" }),
   kycDecision: (id: string, decision: "approved" | "rejected") =>
     requestData<{ ok: boolean }>({ url: `admin/kyc/${id}/${decision}`, method: "POST" }),

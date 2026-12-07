@@ -42,7 +42,7 @@ const nodeExample = `const response = await fetch(
   {
     method: "POST",
     headers: {
-      Authorization: \`Bearer \${process.env.XPAYMENTS_API_KEY}\`,
+      Authorization: \`Bearer \${process.env.XPay Expert_API_KEY}\`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -157,7 +157,7 @@ export default function S2SDocsV2() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link href="/doc" className="flex items-center gap-2.5">
             <XSymbol className="h-8 w-8" />
-            <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">S2S Developer Docs</p></div>
+            <div><p className="text-sm font-semibold text-white">XPay Expert</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">S2S Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
             <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
@@ -177,7 +177,7 @@ export default function S2SDocsV2() {
               <StatusPill>Updated 10 Sep 2026</StatusPill>
             </div>
             <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">API Server-to-Server<span className="block text-blue-400">para checkout próprio do Merchant</span></h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">O backend do Merchant chama a XPayments diretamente. A API Key seleciona a Store, e a Store define moeda, routing, ambiente e GatewayVault. O Merchant apresenta no seu frontend apenas a action devolvida pela API.</p>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">O backend do Merchant chama a XPay Expert diretamente. A API Key seleciona a Store, e a Store define moeda, routing, ambiente e GatewayVault. O Merchant apresenta no seu frontend apenas a action devolvida pela API.</p>
           </div>
           <Panel>
             <div className="flex items-center gap-2 text-sm font-medium text-white"><Server className="h-4 w-4 text-blue-400" /> Endpoint base</div>
@@ -211,7 +211,7 @@ export default function S2SDocsV2() {
           </section>
 
           <section>
-            <SectionTitle id="methods" eyebrow="03 · Métodos" title="Matriz de integração"><p>A disponibilidade final depende da Store e do provider configurado. Métodos que usam Stripe Payment Element pertencem à superfície Stripe-compatible, não exigem que o Merchant envie PAN/CVV à XPayments.</p></SectionTitle>
+            <SectionTitle id="methods" eyebrow="03 · Métodos" title="Matriz de integração"><p>A disponibilidade final depende da Store e do provider configurado. Métodos que usam Stripe Payment Element pertencem à superfície Stripe-compatible, não exigem que o Merchant envie PAN/CVV à XPay Expert.</p></SectionTitle>
             <div className="mt-6 overflow-hidden rounded-2xl border border-white/10"><table className="w-full text-left text-sm"><thead className="bg-white/[0.04] text-xs text-slate-400"><tr><th className="px-4 py-3">Método</th><th className="px-4 py-3">Superfície recomendada</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Action / nota</th></tr></thead><tbody className="divide-y divide-white/10 text-slate-300">
               <tr><td className="px-4 py-3 font-medium text-white">PIX</td><td className="px-4 py-3">Native S2S</td><td className="px-4 py-3"><StatusPill tone="ok">CREATE VERIFIED</StatusPill></td><td className="px-4 py-3">BRL · copyPaste + QR · Store habilitada.</td></tr>
               <tr><td className="px-4 py-3 font-medium text-white">MB WAY</td><td className="px-4 py-3">Native S2S / Checkout</td><td className="px-4 py-3"><StatusPill tone="ok">CERTIFIED E2E</StatusPill></td><td className="px-4 py-3">EUR · telefone PT · bank_app.</td></tr>
@@ -228,8 +228,8 @@ export default function S2SDocsV2() {
             <div className="mt-6 grid gap-5 lg:grid-cols-2"><div><p className="mb-2 text-xs font-semibold text-slate-300">Criar PIX · R$5,00</p><CodeBlock code={pixCurl} /></div><div><p className="mb-2 text-xs font-semibold text-slate-300">Resposta</p><CodeBlock code={pixResponse} /></div></div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <Panel><QrCode className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Apresentação</p><p className="mt-2 text-xs leading-5 text-slate-400">Use <code>action.copyPaste</code> ou <code>action.qrCodeBase64</code>. Não derive um novo pagamento para gerar QR.</p></Panel>
-              <Panel><ShieldCheck className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Finalidade</p><p className="mt-2 text-xs leading-5 text-slate-400"><code>pending</code> significa apenas PIX criado. Entregue o produto somente após confirmação final XPayments.</p></Panel>
-              <Panel><Webhook className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Confirmação</p><p className="mt-2 text-xs leading-5 text-slate-400">A XPayments valida o estado do provider server-to-server antes do ledger e envia o webhook Merchant configurado.</p></Panel>
+              <Panel><ShieldCheck className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Finalidade</p><p className="mt-2 text-xs leading-5 text-slate-400"><code>pending</code> significa apenas PIX criado. Entregue o produto somente após confirmação final XPay Expert.</p></Panel>
+              <Panel><Webhook className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-sm font-medium text-white">Confirmação</p><p className="mt-2 text-xs leading-5 text-slate-400">A XPay Expert valida o estado do provider server-to-server antes do ledger e envia o webhook Merchant configurado.</p></Panel>
             </div>
             <Link href="/doc/pix" className="mt-5 inline-flex text-sm font-semibold text-blue-300 hover:text-blue-200">Abrir guia PIX completo →</Link>
           </section>
@@ -243,7 +243,7 @@ export default function S2SDocsV2() {
           </section>
 
           <section>
-            <SectionTitle id="states" eyebrow="06 · Estados" title="Como interpretar a resposta"><p>A resposta inicial descreve o estado daquele instante. O estado financeiro definitivo vem da Transaction XPayments/webhook.</p></SectionTitle>
+            <SectionTitle id="states" eyebrow="06 · Estados" title="Como interpretar a resposta"><p>A resposta inicial descreve o estado daquele instante. O estado financeiro definitivo vem da Transaction XPay Expert/webhook.</p></SectionTitle>
             <div className="mt-6 grid gap-5 lg:grid-cols-2"><div><p className="mb-2 text-xs font-semibold text-slate-300">Exemplo MB WAY</p><CodeBlock code={successResponse} /></div><Panel><ul className="space-y-3 text-sm text-slate-300"><li><strong className="text-white">pending:</strong> cobrança criada; pagamento ainda não confirmado.</li><li><strong className="text-white">requires_action:</strong> cliente precisa aprovar/autenticar.</li><li><strong className="text-white">processing:</strong> aceite pelo fluxo, ainda sem estado final.</li><li><strong className="text-white">succeeded:</strong> pagamento confirmado no core.</li><li><strong className="text-white">failed / canceled:</strong> não creditar o pedido.</li></ul></Panel></div>
           </section>
 

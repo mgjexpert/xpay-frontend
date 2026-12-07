@@ -87,7 +87,7 @@ export default function PaymentLinksPage() {
     await new Promise((r) => setTimeout(r, 350));
     const slug = Math.random().toString(36).slice(2, 6).toUpperCase();
     toast.success(`Link "${name}" created`, {
-      description: `pay.xpayments.digital/l/${slug}`,
+      description: `checkout.xpay.expert/l/${slug}`,
     });
     setSubmitting(false);
     setOpen(false);

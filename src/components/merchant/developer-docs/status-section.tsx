@@ -34,7 +34,7 @@ export function StatusSection() {
           </span>
         </div>
         <p className="text-sm text-muted-foreground">
-          A XPayments API v1 está em estado <strong className="text-foreground">Stable</strong>.
+          A XPay Expert API v1 está em estado <strong className="text-foreground">Stable</strong>.
           Todas as alterações ao contrato são feitas de forma retrocompatível.
         </p>
       </Card>

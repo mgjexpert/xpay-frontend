@@ -17,10 +17,10 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "XPayments Developer Platform",
+  title: "XPay Expert Developer Platform",
   description:
-    "Quick-start XPayments: Stores, API Keys, Webhooks, Native S2S, PIX, Checkout XPay, Stripe-compatible Direct e documentação técnica completa.",
-  alternates: { canonical: "https://xpayments.digital/doc" },
+    "Quick-start XPay Expert: Stores, API Keys, Webhooks, Native S2S, PIX, Checkout XPay, Stripe-compatible Direct e documentação técnica completa.",
+  alternates: { canonical: "https://xpay.expert/doc" },
 };
 
 const panel =
@@ -51,7 +51,7 @@ export default function DeveloperDocsHome() {
         <nav className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-zinc-950 text-[10px] font-bold text-white dark:bg-white dark:text-zinc-950">XP</span>
-            XPayments Developers
+            XPay Expert Developers
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/doc/s2s" className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-950">S2S</Link>
@@ -60,7 +60,7 @@ export default function DeveloperDocsHome() {
             <Link href="/doc/stripe" className="rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300">Stripe Direct</Link>
             <Link href="/doc/ai" className="rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-700 dark:text-violet-300">Integrar com IA</Link>
             <a
-              href="https://docs.xpayments.digital"
+              href="https://docs.xpay.expert"
               className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white dark:bg-white dark:text-black"
             >
               Docs completas <ExternalLink className="h-3 w-3" />
@@ -77,12 +77,12 @@ export default function DeveloperDocsHome() {
             </span>
             <h1 className="mt-6 text-4xl font-bold tracking-[-0.04em] sm:text-6xl">Uma Store. Uma API. Vários rails de pagamento.</h1>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-zinc-300 sm:text-base">
-              Este é o quick-start visual da XPayments. A documentação técnica canónica, OpenAPI, onboarding de Stores,
-              credenciais, routing, webhooks, exemplos e payment-method matrix está publicada em docs.xpayments.digital.
+              Este é o quick-start visual da XPay Expert. A documentação técnica canónica, OpenAPI, onboarding de Stores,
+              credenciais, routing, webhooks, exemplos e payment-method matrix está publicada em docs.xpay.expert.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
-                href="https://docs.xpayments.digital"
+                href="https://docs.xpay.expert"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-100"
               >
                 Abrir Developer Docs <ArrowRight className="h-4 w-4" />
@@ -105,7 +105,7 @@ export default function DeveloperDocsHome() {
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <SetupCard number="01" icon={Store} title="Store" text="Crie/selecione a Store, moeda e domínio. Novas Stores começam em draft até o routing ser ativado." />
             <SetupCard number="02" icon={KeyRound} title="API Key" text="Crie uma xp_test_* ou xp_live_* Store-scoped com payments_write. Nunca a exponha no browser." />
-            <SetupCard number="03" icon={Webhook} title="Merchant Webhook" text="Configure HTTPS e guarde o signing secret. Verifique x-nexflowx-signature sobre o raw body." />
+            <SetupCard number="03" icon={Webhook} title="Merchant Webhook" text="Configure HTTPS e guarde o signing secret. Verifique x-XPay Expert-signature sobre o raw body." />
             <SetupCard number="04" icon={ShieldCheck} title="TEST → LIVE" text="Certifique routing, idempotência e webhook em TEST antes de habilitar tráfego LIVE." />
           </div>
         </section>
@@ -137,7 +137,7 @@ export default function DeveloperDocsHome() {
               icon={Replace}
               eyebrow="API 03 · Stripe-compatible"
               title="Stripe Direct + Elements"
-              text="PaymentIntents via XPayments e Stripe.js/Payment Element no browser. Fluxo de cartão certificado em TEST e LIVE."
+              text="PaymentIntents via XPay Expert e Stripe.js/Payment Element no browser. Fluxo de cartão certificado em TEST e LIVE."
               code="POST /api/stripe/v1/payment_intents"
             />
           </div>
@@ -186,7 +186,7 @@ export default function DeveloperDocsHome() {
                 <Bot className="h-5 w-5" />
                 <p className="text-xs font-bold uppercase tracking-[.16em]">AI-ready</p>
               </div>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight">Entregue o contrato XPayments diretamente ao seu agente de desenvolvimento.</h2>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight">Entregue o contrato XPay Expert diretamente ao seu agente de desenvolvimento.</h2>
               <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                 Os playbooks oficiais separam server/browser secrets, idempotência, Store binding, Payment Element, raw-body webhook verification e financial finality.
               </p>
@@ -208,13 +208,13 @@ export default function DeveloperDocsHome() {
             ))}
           </div>
           <p className="mt-4 text-xs leading-5 text-zinc-500">
-            <code>pending</code>, <code>requires_action</code>, redirects, QR generation e retorno ao site não são liquidação. O Order deve ser finalizado pelo estado autoritativo da Transaction / Merchant webhook XPayments.
+            <code>pending</code>, <code>requires_action</code>, redirects, QR generation e retorno ao site não são liquidação. O Order deve ser finalizado pelo estado autoritativo da Transaction / Merchant webhook XPay Expert.
           </p>
         </section>
 
         <footer className="mt-14 flex flex-col gap-3 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
-          <span>XPayments Developer Platform · Quick Start</span>
-          <a href="https://docs.xpayments.digital" className="inline-flex items-center gap-1.5 font-semibold text-zinc-700 dark:text-zinc-300">
+          <span>XPay Expert Developer Platform · Quick Start</span>
+          <a href="https://docs.xpay.expert" className="inline-flex items-center gap-1.5 font-semibold text-zinc-700 dark:text-zinc-300">
             Documentação técnica canónica <ExternalLink className="h-3 w-3" />
           </a>
         </footer>

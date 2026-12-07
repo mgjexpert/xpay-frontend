@@ -30,8 +30,8 @@ interface Gateway {
 
 const GATEWAYS: Gateway[] = [
   {
-    id: "gw_xpayments",
-    name: "xpayments",
+    id: "gw_XPay Expert",
+    name: "XPay Expert",
     status: "operational",
     uptime: 99.99,
     volume: 8420000,
@@ -224,7 +224,7 @@ export default function AdminGatewaysPage() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div>
             <p className="text-xs text-muted-foreground">Primary rail</p>
-            <p className="mt-1 font-mono text-sm font-semibold text-primary">xpayments</p>
+            <p className="mt-1 font-mono text-sm font-semibold text-primary">XPay Expert</p>
             <p className="text-[10px] text-muted-foreground">62% of traffic</p>
           </div>
           <div>

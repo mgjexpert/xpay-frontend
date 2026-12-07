@@ -14,8 +14,8 @@ export function S2SSandboxSection() {
   ];
 
   const bizum = [
-    ["+34 600 000 001", "Sucesso no Sandbox XPayments validado"],
-    ["+34 600 000 002", "Falha no Sandbox XPayments validado"],
+    ["+34 600 000 001", "Sucesso no Sandbox XPay Expert validado"],
+    ["+34 600 000 002", "Falha no Sandbox XPay Expert validado"],
   ];
 
   const multibanco = [
@@ -62,7 +62,7 @@ export function S2SSandboxSection() {
         </table>
       </Card>
       <Callout variant="info" title="Origem dos números Bizum">
-        Estes dois números correspondem aos simuladores que foram validados no ambiente Sandbox XPayments das integrações anteriores. Utilize-os apenas se a sua Store possuir Sandbox configurado.
+        Estes dois números correspondem aos simuladores que foram validados no ambiente Sandbox XPay Expert das integrações anteriores. Utilize-os apenas se a sua Store possuir Sandbox configurado.
       </Callout>
 
       <SubHeading>Multibanco</SubHeading>

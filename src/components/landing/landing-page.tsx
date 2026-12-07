@@ -16,7 +16,7 @@ import {
 } from "@/lib/utils";
 import { APP_NAME, PAYMENT_METHODS } from "@/config";
 import { PAYMENT_LOGOS } from "@/components/shared/payment-logos";
-import { XSymbol } from "@/components/shared/x-symbol";
+import { XPayLogo } from "@/components/brand/XPayLogo";
 import { sdkSnippets } from "@/lib/sdk-snippets";
 import {
   AnimatedCounter,
@@ -126,14 +126,7 @@ function useCopy() {
 // ----------------------------------------------------------------------------
 
 function BrandLogo({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex items-center gap-2.5", className)}>
-      <XSymbol className="size-8" />
-      <span className="text-[17px] font-semibold tracking-tight text-foreground">
-        {APP_NAME}
-      </span>
-    </div>
-  );
+  return <XPayLogo variant="full" size="sm" className={className} />;
 }
 
 // ----------------------------------------------------------------------------
@@ -918,7 +911,7 @@ function DeveloperSection() {
               className="border-border/70 bg-background/40"
             >
               <Code2 className="size-4" />
-              npm i @xpayments/node
+              npm i @XPay Expert/node
               <Copy className="size-3.5 opacity-60" />
             </Button>
           </div>

@@ -100,7 +100,7 @@ function CheckoutBrandingManager() {
             </div>
             <h2 className="mt-2 text-lg font-semibold tracking-tight">Identidade pública do Checkout</h2>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
-              Personalize o nome apresentado ao comprador, logo, cor e aparência. O nome interno da Store continua reservado à operação XPayments.
+              Personalize o nome apresentado ao comprador, logo, cor e aparência. O nome interno da Store continua reservado à operação XPay Expert.
             </p>
           </div>
 

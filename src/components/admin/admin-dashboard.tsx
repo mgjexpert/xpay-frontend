@@ -55,7 +55,7 @@ export default function AdminOverviewPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Platform Overview"
-        description="Operational control center for the XPayments platform."
+        description="Operational control center for the XPay Expert platform."
         breadcrumbs={[{ label: "Admin" }, { label: "Overview" }]}
         actions={
           <Button

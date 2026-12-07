@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { clearAuthenticationStorage } from "@/lib/storage/xp-storage";
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
-  React.useEffect(() => { console.error("[XPayments] Uncaught error:", error); }, [error]);
+  React.useEffect(() => { console.error("[XPay Expert] Uncaught error:", error); }, [error]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-6">

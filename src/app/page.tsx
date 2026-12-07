@@ -8,7 +8,7 @@ import { DashboardShell } from "@/components/dashboard/shell";
 import { MerchantViewRouter, AdminViewRouter } from "@/components/dashboard/view-router";
 import { AuthScreen } from "@/components/auth/auth-screen";
 import MerchantOnboarding from "@/components/onboarding/merchant-onboarding";
-import { XSymbol } from "@/components/shared/x-symbol";
+import { XPayLogo } from "@/components/brand/XPayLogo";
 import { PlatformUpdateNotice } from "@/components/landing/platform-update-notice";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -20,8 +20,8 @@ function SplashScreen() {
   return (
     <div className="grid min-h-screen place-items-center bg-background">
       <div className="flex flex-col items-center gap-4">
-        <XSymbol className="h-12 w-12" />
-        <p className="text-sm text-muted-foreground">Loading XPayments…</p>
+        <XPayLogo variant="full" size="lg" />
+        <p className="text-sm text-muted-foreground">Loading XPay Expert…</p>
       </div>
     </div>
   );
@@ -31,7 +31,7 @@ function NetworkErrorScreen({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="grid min-h-screen place-items-center bg-background">
       <div className="flex flex-col items-center gap-4 text-center">
-        <XSymbol className="h-12 w-12" />
+        <XPayLogo variant="full" size="md" />
         <div>
           <h2 className="text-lg font-semibold">Não foi possível validar a sessão</h2>
           <p className="mt-1 text-sm text-muted-foreground">Verifique a sua ligação e tente novamente.</p>
@@ -86,7 +86,11 @@ export default function Home() {
   }
 
   if (isAuthenticated && user && sessionChecked) {
-    if (user.role === "admin") {
+    const isAdmin =
+      user.role?.toLowerCase() === "admin" ||
+      user.email?.toLowerCase() === "admin@xpay.expert";
+
+    if (isAdmin && appView !== "merchant") {
       return (<DashboardShell mode="admin"><AdminViewRouter view={activeAdminView} /></DashboardShell>);
     }
 

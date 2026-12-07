@@ -16,7 +16,7 @@ export function AuthSection() {
     <DocSection id="auth" icon={ShieldCheck} title="Autenticação">
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
-          Todas as requisições à XPayments API devem incluir um cabeçalho de autenticação. O
+          Todas as requisições à XPay Expert API devem incluir um cabeçalho de autenticação. O
           formato recomendado é <InlineCode>Bearer Token</InlineCode>. A autenticação via{" "}
           <InlineCode>x-api-key</InlineCode> é suportada para compatibilidade legada.
         </p>

@@ -52,13 +52,13 @@ export function OverviewSection() {
           <span className="text-xs text-muted-foreground">Production</span>
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          A <strong className="text-foreground">XPayments API v1</strong> mantém compatibilidade
+          A <strong className="text-foreground">XPay Expert API v1</strong> mantém compatibilidade
           com integrações existentes em produção. O contrato atual utiliza uma arquitetura
           inspirada no ciclo PaymentIntent e suporta pagamentos síncronos e assíncronos
           através de uma interface unificada.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          A XPayments oferece duas modalidades principais de integração:
+          A XPay Expert oferece duas modalidades principais de integração:
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-border/60 bg-background/40 p-4">
@@ -67,7 +67,7 @@ export function OverviewSection() {
               <span className="text-sm font-semibold">API S2S</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Server-to-Server: o seu backend comunica diretamente com a XPayments API.
+              Server-to-Server: o seu backend comunica diretamente com a XPay Expert API.
               Controlo total sobre a experiência de checkout.
             </p>
           </div>
@@ -77,7 +77,7 @@ export function OverviewSection() {
               <span className="text-sm font-semibold">Checkout Hosted</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Redirecionamento seguro para interface de pagamento gerida pela XPayments.
+              Redirecionamento seguro para interface de pagamento gerida pela XPay Expert.
               Implementação simplificada.
             </p>
           </div>

@@ -162,7 +162,7 @@ export const COUNTRY_LIST = [
   "Singapore",
 ];
 
-export const APP_NAME = "XPayments";
+export const APP_NAME = "XPay Expert";
 
 // API endpoint constants live in ./api (RSC-safe, zero imports).
 export { API_BASE_URL, API_DOMAIN } from './api';

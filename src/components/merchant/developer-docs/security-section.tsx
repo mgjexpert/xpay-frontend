@@ -12,7 +12,7 @@ const RULES = [
   { title: "API Keys apenas no servidor", desc: "Nunca exponha chaves de API no frontend, browser, aplicações mobile ou repositórios públicos." },
   { title: "HTTPS obrigatório", desc: "Todas as requisições devem ser feitas via HTTPS. Nunca use HTTP para comunicação com a API." },
   { title: "Referências estáveis", desc: "Gere referências únicas e idempotentes para cada pedido. Nunca reutilize referências." },
-  { title: "Validar webhooks", desc: "Sempre verifique a assinatura x-nexflowx-signature antes de processar qualquer webhook." },
+  { title: "Validar webhooks", desc: "Sempre verifique a assinatura x-XPay Expert-signature antes de processar qualquer webhook." },
   { title: "Webhook secret seguro", desc: "Armazene o webhook secret em variáveis de ambiente. Nunca o hardcode no código." },
   { title: "Processamento idempotente", desc: "Implemente idempotência no processamento de webhooks usando event + transaction_id." },
   { title: "Não armazene códigos BLIK", desc: "Os códigos BLIK são efémeros. Não os armazene em base de dados após a validação." },
@@ -48,7 +48,7 @@ export function SecuritySection() {
       </div>
 
       <Callout variant="security" title="Responsabilidade do Merchant">
-        A segurança da integração é partilhada. A XPayments garante a segurança da infraestrutura,
+        A segurança da integração é partilhada. A XPay Expert garante a segurança da infraestrutura,
         mas o Merchant é responsável por proteger as suas credenciais, validar webhooks e
         implementar processamento seguro no seu backend.
       </Callout>

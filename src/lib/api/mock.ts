@@ -71,7 +71,7 @@ const methods: PaymentMethod[] = [
   "visa", "mastercard", "pix", "mbway", "apple_pay", "google_pay",
   "crypto", "sepa",
 ];
-const gateways = ["xpayments", "stripe-rail", "adyen", "checkout", "wise"];
+const gateways = ["XPay Expert", "stripe-rail", "adyen", "checkout", "wise"];
 const currencies: CurrencyCode[] = ["EUR", "USD", "BRL", "GBP", "USDT"];
 const statuses: TxStatus[] = [
   "succeeded", "succeeded", "succeeded", "succeeded", "pending",
@@ -115,7 +115,7 @@ export const mockWallets: Wallet[] = [
     color: "#8b5cf6",
   },
   {
-    id: "wlt_card", currency: "EUR", label: "XPayments Card •4821", balance: 18420.0,
+    id: "wlt_card", currency: "EUR", label: "XPay Expert Card •4821", balance: 18420.0,
     available: 18420.0, reserved: 0, type: "card", cardLast4: "4821",
     changePct: 6.8, color: "#f59e0b",
   },
@@ -304,7 +304,7 @@ export const mockRisk: RiskProfile = {
 
 // ---- Products ----
 export const mockProducts: Product[] = [
-  { id: "prod_1", name: "Pro Plan (Annual)", description: "Annual subscription to XPayments Pro", price: 1188, currency: "EUR", active: true, sales: 342, createdAt: iso(120) },
+  { id: "prod_1", name: "Pro Plan (Annual)", description: "Annual subscription to XPay Expert Pro", price: 1188, currency: "EUR", active: true, sales: 342, createdAt: iso(120) },
   { id: "prod_2", name: "Starter Plan", description: "Monthly starter plan", price: 49, currency: "EUR", active: true, sales: 1284, createdAt: iso(200) },
   { id: "prod_3", name: "Enterprise License", description: "Enterprise annual license", price: 24000, currency: "USD", active: true, sales: 18, createdAt: iso(90) },
   { id: "prod_4", name: "Add-on: FX Hedging", description: "Advanced FX hedging module", price: 199, currency: "EUR", active: true, sales: 96, createdAt: iso(60) },
@@ -313,16 +313,16 @@ export const mockProducts: Product[] = [
 ];
 
 export const mockStores: Store[] = [
-  { id: "store_1", name: "Main Store", domain: "shop.xpayments.digital", status: "active", products: 24, revenue: 1823400, currency: "EUR", createdAt: iso(200) },
-  { id: "store_2", name: "EU Store", domain: "eu.xpayments.digital", status: "active", products: 18, revenue: 940200, currency: "EUR", createdAt: iso(150) },
-  { id: "store_3", name: "BR Store", domain: "brasil.xpayments.digital", status: "active", products: 12, revenue: 1280000, currency: "BRL", createdAt: iso(120) },
-  { id: "store_4", name: "Wholesale", domain: "wholesale.xpayments.digital", status: "paused", products: 6, revenue: 320000, currency: "USD", createdAt: iso(80) },
+  { id: "store_1", name: "Main Store", domain: "shop.xpay.expert", status: "active", products: 24, revenue: 1823400, currency: "EUR", createdAt: iso(200) },
+  { id: "store_2", name: "EU Store", domain: "eu.xpay.expert", status: "active", products: 18, revenue: 940200, currency: "EUR", createdAt: iso(150) },
+  { id: "store_3", name: "BR Store", domain: "brasil.xpay.expert", status: "active", products: 12, revenue: 1280000, currency: "BRL", createdAt: iso(120) },
+  { id: "store_4", name: "Wholesale", domain: "wholesale.xpay.expert", status: "paused", products: 6, revenue: 320000, currency: "USD", createdAt: iso(80) },
 ];
 
 export const mockPaymentLinks: PaymentLink[] = Array.from({ length: 8 }).map((_, i) => ({
   id: id("pl", i),
   name: pick(["Pro Upgrade", "Invoice 1042", "Consulting", "Deposit", "Onboarding Fee", "Webinar Pass"]),
-  url: `pay.xpayments.digital/l/${int(1000, 9999)}`,
+  url: `checkout.xpay.expert/l/${int(1000, 9999)}`,
   amount: float(20, 2000),
   currency: pick(currencies),
   status: pick(["active", "active", "inactive"] as const),
@@ -457,9 +457,9 @@ export const sdkSnippets: Record<string, string> = {
     "customer": "cus_001",
     "description": "Pro Plan — Annual"
   }'`,
-  node: `import { XPayments } from "@xpayments/node";
+  node: `import { XPay Expert } from "@XPay Expert/node";
 
-const xp = new XPayments(process.env.XP_SECRET_KEY);
+const xp = new XPay Expert(process.env.XP_SECRET_KEY);
 
 const payment = await xp.payments.create({
   amount: 4200,
@@ -470,9 +470,9 @@ const payment = await xp.payments.create({
 });
 
 console.log(payment.id, payment.status);`,
-  python: `import xpayments
+  python: `import XPay Expert
 
-xp = xpayments.Client(api_key="xp_live_...")
+xp = XPay Expert.Client(api_key="xp_live_...")
 
 payment = xp.payments.create(
     amount=4200,
@@ -486,7 +486,7 @@ print(payment.id, payment.status)`,
   php: `<?php
 require 'vendor/autoload.php';
 
-$xp = new XPayments\\Client(getenv('XP_SECRET_KEY'));
+$xp = new XPay Expert\\Client(getenv('XP_SECRET_KEY'));
 
 $payment = $xp->payments->create([
     'amount' => 4200,
@@ -502,7 +502,7 @@ echo $payment->id;`,
 import (
     "context"
     "fmt"
-    "github.com/xpayments/go-sdk/xp"
+    "github.com/XPay Expert/go-sdk/xp"
 )
 
 func main() {

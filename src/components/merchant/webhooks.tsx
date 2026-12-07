@@ -102,7 +102,7 @@ export default function WebhooksPage() {
           <div>
             <p className="text-sm font-medium">Webhook management mode</p>
             <p className="text-[11px] text-muted-foreground">
-              VNext separa Provider Direct (Stripe → XPayments) de Merchant Delivery (XPayments → Merchant). Legacy permanece isolado.
+              VNext separa Provider Direct (Stripe → XPay Expert) de Merchant Delivery (XPay Expert → Merchant). Legacy permanece isolado.
             </p>
           </div>
         </div>

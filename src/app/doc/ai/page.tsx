@@ -5,20 +5,20 @@ import { CodeBlock } from "@/app/doc/doc-client";
 import { API_DOMAIN } from "@/config/api";
 
 export const metadata: Metadata = {
-  title: "Integrar XPayments com IA | Developer Docs",
+  title: "Integrar XPay Expert com IA | Developer Docs",
   description: "Prompts prontos para copiar e colar em agentes de IA e implementar PIX S2S, Checkout XPay e Stripe-compatible + Elements.",
-  alternates: { canonical: "https://xpayments.digital/doc/ai" },
+  alternates: { canonical: "https://xpay.expert/doc/ai" },
 };
 
-const pixPrompt = `És o engenheiro responsável por integrar XPayments no meu projeto.
+const pixPrompt = `És o engenheiro responsável por integrar XPay Expert no meu projeto.
 
 OBJETIVO
 Implementar PIX S2S usando exclusivamente o backend da aplicação.
 
-CONTRATO XPAYMENTS
+CONTRATO XPay Expert
 - Base URL: ${API_DOMAIN}
 - Endpoint: POST /api/v1/payments/charge
-- Autenticação server-side: x-api-key: process.env.XPAYMENTS_API_KEY
+- Autenticação server-side: x-api-key: process.env.XPay Expert_API_KEY
 - Nunca expor xp_live_* ou xp_test_* no browser.
 - Body JSON:
   {
@@ -40,34 +40,34 @@ CONTRATO XPAYMENTS
 - action pode conter copyPaste, pixString, qrCode, qrCodeBase64 e qrCodeUrl.
 - Não criar um segundo PIX apenas para gerar QR Code: usar a action já devolvida.
 - pending NÃO significa pago.
-- Só entregar o pedido após confirmação final XPayments/webhook com status succeeded.
+- Só entregar o pedido após confirmação final XPay Expert/webhook com status succeeded.
 
 IMPLEMENTAÇÃO PEDIDA
 1. Analisa primeiro a stack e a estrutura atual deste repositório.
 2. Cria uma rota backend segura para iniciar PIX.
-3. Guarda XPayments transactionId + reference no pedido local.
+3. Guarda XPay Expert transactionId + reference no pedido local.
 4. No frontend, mostra QR Code, Copia e Cola, botão copiar e estado pendente.
-5. Cria endpoint webhook HTTPS da XPayments e processamento idempotente.
+5. Cria endpoint webhook HTTPS da XPay Expert e processamento idempotente.
 6. Nunca credites/libertes o pedido a partir do browser, redirect ou simples criação do PIX.
 7. Usa variáveis de ambiente; não hardcodes segredos.
 8. Mantém logs sanitizados: nunca imprimir API keys ou dados sensíveis completos.
 9. Entrega as alterações completas, ficheiros modificados, variáveis de ambiente necessárias e testes.
 
-Antes de alterar código, identifica o framework, package manager, rotas/API existentes e padrão de env do projeto. Não inventes APIs XPayments além das descritas acima.`;
+Antes de alterar código, identifica o framework, package manager, rotas/API existentes e padrão de env do projeto. Não inventes APIs XPay Expert além das descritas acima.`;
 
 const checkoutPrompt = `És o engenheiro responsável por integrar o Checkout XPay no meu projeto.
 
 OBJETIVO
-Criar sessões de checkout no backend e enviar o comprador para o Checkout XPayments, mantendo credenciais privadas no servidor.
+Criar sessões de checkout no backend e enviar o comprador para o Checkout XPay Expert, mantendo credenciais privadas no servidor.
 
 CONTRATO
 - Base URL: ${API_DOMAIN}
 - Criar sessão: POST /api/v1/checkout/session
-- Página de pagamento: https://checkout.xpayments.digital/pay/{sessionId}
-- API Key XPayments é server-side e pertence a uma Store.
+- Página de pagamento: https://checkout.xpay.expert/pay/{sessionId}
+- API Key XPay Expert é server-side e pertence a uma Store.
 - Nunca colocar xp_live_* / xp_test_* no JavaScript público.
 - O retorno/redirect ao meu site é UX, não confirmação financeira.
-- O estado final do pedido deve vir da Transaction/webhook XPayments.
+- O estado final do pedido deve vir da Transaction/webhook XPay Expert.
 
 IMPLEMENTAÇÃO PEDIDA
 1. Analisa a stack/repositório e reutiliza padrões existentes.
@@ -75,21 +75,21 @@ IMPLEMENTAÇÃO PEDIDA
 3. Mapeia amount em minor units, currency, reference/order_id, customer e return URL conforme o contrato existente do projeto.
 4. Devolve ao frontend apenas sessionId/checkout URL necessários.
 5. Implementa loading, erro e prevenção de duplo clique.
-6. Implementa webhook XPayments idempotente para succeeded/failed/canceled/processing.
+6. Implementa webhook XPay Expert idempotente para succeeded/failed/canceled/processing.
 7. Não marque pedido como pago pelo redirect.
 8. Segredos apenas em env server-side.
 9. Produz testes e lista de ficheiros alterados.
 
-Se algum campo do contrato de Checkout não estiver disponível no contexto atual do projeto, não inventes: isola-o numa função/config e marca exatamente o que preciso confirmar na documentação XPayments.`;
+Se algum campo do contrato de Checkout não estiver disponível no contexto atual do projeto, não inventes: isola-o numa função/config e marca exatamente o que preciso confirmar na documentação XPay Expert.`;
 
-const stripePrompt = `És o engenheiro responsável por migrar a integração Stripe existente para XPayments Stripe-compatible.
+const stripePrompt = `És o engenheiro responsável por migrar a integração Stripe existente para XPay Expert Stripe-compatible.
 
 OBJETIVO
-Manter Stripe Payment Intents/Stripe.js/Payment Element, mas criar e gerir PaymentIntents através da XPayments.
+Manter Stripe Payment Intents/Stripe.js/Payment Element, mas criar e gerir PaymentIntents através da XPay Expert.
 
 SERVER-SIDE
 - Base relay: ${API_DOMAIN}/api/stripe/v1
-- Server key: XPAYMENTS_API_KEY = xp_test_* ou xp_live_* da Store.
+- Server key: XPay Expert_API_KEY = xp_test_* ou xp_live_* da Store.
 - Nunca expor xp_* no browser.
 - POST /payment_intents
 - GET /payment_intents/:id
@@ -102,25 +102,25 @@ SERVER-SIDE
 
 BROWSER / STRIPE ELEMENTS
 - O browser continua a usar Stripe.js.
-- Usar a publishable key pk_test_* / pk_live_* disponibilizada pela Store XPayments.
+- Usar a publishable key pk_test_* / pk_live_* disponibilizada pela Store XPay Expert.
 - pk_* é pública/browser-safe; sk_*, rk_*, webhook secrets e GatewayVault credentials nunca são expostos.
 - Payment Element usa o client_secret do PaymentIntent criado pelo relay.
 
 REGRAS
 1. Analisa a integração Stripe atual antes de editar.
-2. Substitui a base URL das chamadas server-side Stripe Payment Intents pela XPayments.
-3. Substitui a secret key server-side pela XPAYMENTS_API_KEY.
-4. Mantém Stripe.js/Elements no frontend com XPAYMENTS_STRIPE_PUBLISHABLE_KEY (pk_*).
-5. Nunca envie PAN/CVV ao backend XPayments.
+2. Substitui a base URL das chamadas server-side Stripe Payment Intents pela XPay Expert.
+3. Substitui a secret key server-side pela XPay Expert_API_KEY.
+4. Mantém Stripe.js/Elements no frontend com XPay Expert_STRIPE_PUBLISHABLE_KEY (pk_*).
+5. Nunca envie PAN/CVV ao backend XPay Expert.
 6. Usa Idempotency-Key estável por tentativa lógica.
 7. Confirma pagamentos pelo webhook/estado final, não pelo redirect.
 8. Mantém compatibilidade com SCA/3DS e next_action/client_secret.
 9. Não hardcodes credenciais.
 10. Mostra diff/ficheiros alterados e testes de integração.
 
-Não uses diretamente sk_test_* ou sk_live_* do provider: essas credenciais físicas são geridas no GatewayVault XPayments.`;
+Não uses diretamente sk_test_* ou sk_live_* do provider: essas credenciais físicas são geridas no GatewayVault XPay Expert.`;
 
-const universalPrompt = `Analisa este repositório e escolhe a superfície XPayments mais adequada sem misturar contratos:
+const universalPrompt = `Analisa este repositório e escolhe a superfície XPay Expert mais adequada sem misturar contratos:
 
 A) PIX / métodos bancários com checkout próprio -> Native S2S
    POST ${API_DOMAIN}/api/v1/payments/charge
@@ -163,9 +163,9 @@ export default function AiIntegrationDocs() {
 
         <div className="mt-8 space-y-6"><PromptCard id="pix" icon={QrCode} title="Prompt — implementar PIX S2S" text="Para checkout próprio BRL com QR Code e Copia e Cola." prompt={pixPrompt} /><PromptCard id="checkout" icon={ExternalLink} title="Prompt — implementar Checkout XPay" text="Para redirecionamento/embedded provider-neutral." prompt={checkoutPrompt} /><PromptCard id="stripe" icon={CreditCard} title="Prompt — migrar Stripe + Payment Element" text="Para projetos que já usam Stripe Payment Intents e Stripe.js." prompt={stripePrompt} /><PromptCard id="universal" icon={Bot} title="Prompt — analisar o projeto e escolher a integração" text="Quando o Merchant quer entregar o repositório à IA e deixar que ela identifique a superfície adequada." prompt={universalPrompt} /></div>
 
-        <section className="mt-8 rounded-[28px] border border-amber-500/20 bg-amber-500/[0.06] p-6"><ShieldCheck className="h-5 w-5 text-amber-600 dark:text-amber-300" /><h2 className="mt-3 text-lg font-bold">Não cole segredos reais na IA</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">Use placeholders como <code>XPAYMENTS_API_KEY</code> e <code>XPAYMENTS_STRIPE_PUBLISHABLE_KEY</code>. Configure os valores reais diretamente no gestor de variáveis de ambiente do projeto/hosting. Uma pk_* é pública para Stripe.js; xp_*, sk_*, rk_* e signing secrets permanecem privados.</p></section>
+        <section className="mt-8 rounded-[28px] border border-amber-500/20 bg-amber-500/[0.06] p-6"><ShieldCheck className="h-5 w-5 text-amber-600 dark:text-amber-300" /><h2 className="mt-3 text-lg font-bold">Não cole segredos reais na IA</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">Use placeholders como <code>XPay Expert_API_KEY</code> e <code>XPay Expert_STRIPE_PUBLISHABLE_KEY</code>. Configure os valores reais diretamente no gestor de variáveis de ambiente do projeto/hosting. Uma pk_* é pública para Stripe.js; xp_*, sk_*, rk_* e signing secrets permanecem privados.</p></section>
 
-        <footer className="mt-14 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-zinc-800">XPayments Developer Platform · AI-ready integration contracts</footer>
+        <footer className="mt-14 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-zinc-800">XPay Expert Developer Platform · AI-ready integration contracts</footer>
       </div>
     </main>
   );

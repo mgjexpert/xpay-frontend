@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
-const APP_NAME = "XPayments";
-const APP_SHORT_NAME = "XPayments";
+const APP_NAME = "XPay Expert";
+const APP_SHORT_NAME = "XPay Expert";
 const APP_DESCRIPTION =
-  "XPayments is the enterprise fintech platform for global payments, FX, treasury and risk. Accept cards, Pix, MBWay and crypto with one API.";
+  "XPay Expert is the enterprise fintech platform for global payments, FX, treasury and risk. Accept cards, Pix, MBWay and crypto with one API.";
 const THEME_COLOR = "#0B1220";
 const BACKGROUND_COLOR = "#0B1220";
 const START_URL = "/";

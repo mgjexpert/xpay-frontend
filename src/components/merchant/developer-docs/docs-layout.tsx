@@ -27,7 +27,7 @@ export default function DocsLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Documentação API Merchant"
-        description="Contrato oficial XPayments para S2S Native, Checkout XPay e Stripe-compatible Direct, com estados de suporte, Sandbox, webhooks e regras de confirmação financeira."
+        description="Contrato oficial XPay Expert para S2S Native, Checkout XPay e Stripe-compatible Direct, com estados de suporte, Sandbox, webhooks e regras de confirmação financeira."
         breadcrumbs={[{ label: "Dashboard" }, { label: "Documentação" }]}
       />
 
@@ -105,7 +105,7 @@ export default function DocsLayout() {
                   <Button variant="outline" size="sm" className="gap-1.5" onClick={() => window.open("/support", "_self")}>
                     <ExternalLink className="h-3.5 w-3.5" /> Portal de Suporte
                   </Button>
-                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => window.open("https://t.me/XPayments_Manager", "_blank")}>
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => window.open("https://t.me/XPay Expert_Manager", "_blank")}>
                     <ChevronRight className="h-3.5 w-3.5" /> Telegram Manager
                   </Button>
                 </div>

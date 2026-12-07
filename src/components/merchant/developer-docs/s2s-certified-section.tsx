@@ -52,7 +52,7 @@ export function S2SCertifiedSection() {
         <SubHeading>Sandbox</SubHeading>
         <CodeBlock lang="http" code={`Authorization: Bearer xp_test_********************************`} />
         <Callout variant="info" title="Scope e ambiente">
-          A chave deve pertencer à Store correta e incluir <InlineCode>payments_write</InlineCode>. XPayments bloqueia API Key Test contra gateway Live e API Key Live contra gateway Test.
+          A chave deve pertencer à Store correta e incluir <InlineCode>payments_write</InlineCode>. XPay Expert bloqueia API Key Test contra gateway Live e API Key Live contra gateway Test.
         </Callout>
       </DocSection>
 
@@ -80,7 +80,7 @@ export function S2SCertifiedSection() {
 }`}
         />
         <Callout variant="warning" title="requires_action não significa pago">
-          Nunca considere <InlineCode>requires_action</InlineCode>, um redirect ou o retorno ao site como confirmação financeira. O pedido deve ser marcado como pago apenas quando a Transaction/webhook XPayments estiver <InlineCode>succeeded</InlineCode>.
+          Nunca considere <InlineCode>requires_action</InlineCode>, um redirect ou o retorno ao site como confirmação financeira. O pedido deve ser marcado como pago apenas quando a Transaction/webhook XPay Expert estiver <InlineCode>succeeded</InlineCode>.
         </Callout>
       </DocSection>
 
@@ -115,8 +115,8 @@ export function S2SCertifiedSection() {
             </tbody>
           </table>
         </div>
-        <Callout variant="warning" title="Provider suporta ≠ S2S XPayments suporta">
-          Um método disponível na conta Stripe subjacente só deve ser usado em <InlineCode>/payments/charge</InlineCode> quando existe tratamento completo de criação, confirmação, next_action e webhook no runtime XPayments.
+        <Callout variant="warning" title="Provider suporta ≠ S2S XPay Expert suporta">
+          Um método disponível na conta Stripe subjacente só deve ser usado em <InlineCode>/payments/charge</InlineCode> quando existe tratamento completo de criação, confirmação, next_action e webhook no runtime XPay Expert.
         </Callout>
       </DocSection>
 
@@ -169,7 +169,7 @@ payment_intent.canceled`}
 }`}
         />
         <Callout variant="security" title="Assinatura Merchant">
-          Quando a Store possui secret de webhook, valide o header <InlineCode>x-nexflowx-signature</InlineCode> com HMAC-SHA256 sobre o corpo bruto configurado para Merchant Delivery.
+          Quando a Store possui secret de webhook, valide o header <InlineCode>x-XPay Expert-signature</InlineCode> com HMAC-SHA256 sobre o corpo bruto configurado para Merchant Delivery.
         </Callout>
         <Callout variant="warning" title="Idempotência">
           Deduplique por <InlineCode>event</InlineCode> + <InlineCode>transaction_id</InlineCode>. Não dependa de redirects, páginas de sucesso ou polling do browser para creditar pedidos.

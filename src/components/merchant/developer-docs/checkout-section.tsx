@@ -72,8 +72,8 @@ export function CheckoutSection() {
   "success": true,
   "data": {
     "sessionId": "3cb4c392-f084-4778-97cc-a733921c8c6c",
-    "checkoutUrl": "https://checkout.xpayments.digital/pay/3cb4c392-f084-4778-97cc-a733921c8c6c",
-    "embedUrl": "https://checkout.xpayments.digital/embed/3cb4c392-f084-4778-97cc-a733921c8c6c",
+    "checkoutUrl": "https://checkout.xpay.expert/pay/3cb4c392-f084-4778-97cc-a733921c8c6c",
+    "embedUrl": "https://checkout.xpay.expert/embed/3cb4c392-f084-4778-97cc-a733921c8c6c",
     "expiresAt": "2026-09-08T03:20:27.233Z"
   }
 }`}
@@ -83,7 +83,7 @@ export function CheckoutSection() {
         <Card className="border-border/60 bg-card/60 p-5">
           <div className="flex items-center gap-2 text-sm font-semibold"><ExternalLink className="h-4 w-4 text-primary" /> Hosted / Redirect</div>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Redirecione o browser para <InlineCode>checkoutUrl</InlineCode>. A XPayments apresenta branding, métodos ativos e acompanha o estado da CheckoutSession.
+            Redirecione o browser para <InlineCode>checkoutUrl</InlineCode>. A XPay Expert apresenta branding, métodos ativos e acompanha o estado da CheckoutSession.
           </p>
         </Card>
         <Card className="border-border/60 bg-card/60 p-5">
@@ -116,7 +116,7 @@ export function CheckoutSection() {
       />
 
       <Callout variant="warning" title="Não confirme pelo browser">
-        O retorno ao <InlineCode>returnUrl</InlineCode>, o fecho do modal ou uma página de sucesso são estados de UX. Confirme o pedido no backend pelo webhook Merchant ou por estado XPayments <InlineCode>succeeded</InlineCode>.
+        O retorno ao <InlineCode>returnUrl</InlineCode>, o fecho do modal ou uma página de sucesso são estados de UX. Confirme o pedido no backend pelo webhook Merchant ou por estado XPay Expert <InlineCode>succeeded</InlineCode>.
       </Callout>
 
       <Callout variant="info" title="O Merchant normalmente não chama /checkout/initiate">
@@ -135,12 +135,12 @@ export function CheckoutSection() {
           </thead>
           <tbody>
             {[
-              { feat: "UI", s2s: "Merchant", hosted: "XPayments / white-label" },
+              { feat: "UI", s2s: "Merchant", hosted: "XPay Expert / white-label" },
               { feat: "Card/Wallets hoje", s2s: "Não certificado direto", hosted: "Recomendado" },
               { feat: "Métodos locais", s2s: "Apenas matriz S2S ativa", hosted: "Conforme Store" },
               { feat: "Ação do método", s2s: "Merchant implementa", hosted: "Checkout implementa" },
               { feat: "Confirmação final", s2s: "Webhook/Transaction", hosted: "Webhook/Transaction" },
-              { feat: "Core financeiro", s2s: "XPayments", hosted: "XPayments" },
+              { feat: "Core financeiro", s2s: "XPay Expert", hosted: "XPay Expert" },
             ].map((r) => (
               <tr key={r.feat} className="border-b border-border/30">
                 <td className="px-4 py-2.5 text-xs font-medium text-foreground">{r.feat}</td>

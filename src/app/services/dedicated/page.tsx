@@ -15,17 +15,17 @@ import {
 import { XSymbol } from "@/components/shared/x-symbol";
 
 export const metadata: Metadata = {
-  title: "Estruturas Dedicadas para Merchants | XPayments",
+  title: "Estruturas Dedicadas para Merchants | XPay Expert",
   description:
-    "Conheça as opções XPayments para estruturas dedicadas em EUR e USD: UK LTD, SAS França, LLC EUA e Premium Portugal, com infraestrutura técnica e acompanhamento operacional.",
+    "Conheça as opções XPay Expert para estruturas dedicadas em EUR e USD: UK LTD, SAS França, LLC EUA e Premium Portugal, com infraestrutura técnica e acompanhamento operacional.",
   alternates: {
     canonical: "/services/dedicated",
   },
   openGraph: {
-    title: "Estruturas Dedicadas para Merchants | XPayments",
+    title: "Estruturas Dedicadas para Merchants | XPay Expert",
     description:
-      "Estruturas empresariais e técnicas dedicadas para operações em EUR e USD, com onboarding, infraestrutura, KYC/KYB e acompanhamento XPayments.",
-    url: "https://xpayments.digital/services/dedicated",
+      "Estruturas empresariais e técnicas dedicadas para operações em EUR e USD, com onboarding, infraestrutura, KYC/KYB e acompanhamento XPay Expert.",
+    url: "https://xpay.expert/services/dedicated",
     type: "website",
   },
 };
@@ -45,7 +45,7 @@ const services = [
       { icon: Building2, text: "Estruturação de UK LTD dedicada" },
       { icon: Landmark, text: "Apoio à abertura de conta bancária para payout" },
       { icon: Globe2, text: "Domínio próprio para a operação" },
-      { icon: Server, text: "VPS dedicada e API XPayments exclusiva" },
+      { icon: Server, text: "VPS dedicada e API XPay Expert exclusiva" },
       { icon: Smartphone, text: "Número de telemóvel UK para a estrutura" },
       { icon: WalletCards, text: "Configuração inicial da Store de Produção" },
     ],
@@ -79,7 +79,7 @@ const services = [
       { icon: Building2, text: "Estruturação de LLC dedicada" },
       { icon: Landmark, text: "Apoio à configuração bancária e payout" },
       { icon: Globe2, text: "Domínio próprio para a operação" },
-      { icon: Server, text: "VPS dedicada e API XPayments exclusiva" },
+      { icon: Server, text: "VPS dedicada e API XPay Expert exclusiva" },
       { icon: WalletCards, text: "Configuração técnica da Store USD" },
       { icon: ShieldCheck, text: "Preparação operacional para processamento e reporting" },
     ],
@@ -105,7 +105,7 @@ const services = [
 
 function whatsappHref(title: string) {
   const text = encodeURIComponent(
-    `Olá. Pretendo validar a contratação do serviço XPayments: ${title}.`
+    `Olá. Pretendo validar a contratação do serviço XPay Expert: ${title}.`
   );
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
@@ -118,7 +118,7 @@ export default function DedicatedServicesPage() {
           <a href="/" className="flex items-center gap-3">
             <XSymbol className="h-10 w-10" />
             <div>
-              <p className="text-sm font-semibold">XPayments</p>
+              <p className="text-sm font-semibold">XPay Expert</p>
               <p className="text-xs text-muted-foreground">Dedicated Merchant Services</p>
             </div>
           </a>
@@ -135,13 +135,13 @@ export default function DedicatedServicesPage() {
         <section className="grid gap-8 py-14 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <BadgeCheck className="h-3.5 w-3.5" /> Produção dedicada XPayments
+              <BadgeCheck className="h-3.5 w-3.5" /> Produção dedicada XPay Expert
             </div>
             <h1 className="max-w-5xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
               Estruturas dedicadas para levar a sua operação da Sandbox à Produção.
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-              Escolha uma estrutura empresarial e técnica adequada à moeda, jurisdição e modelo operacional do seu projeto. A equipa XPayments acompanha o setup técnico, onboarding e preparação da Store para Produção.
+              Escolha uma estrutura empresarial e técnica adequada à moeda, jurisdição e modelo operacional do seu projeto. A equipa XPay Expert acompanha o setup técnico, onboarding e preparação da Store para Produção.
             </p>
           </div>
 
@@ -221,7 +221,7 @@ export default function DedicatedServicesPage() {
             <Landmark className="h-5 w-5 text-primary" />
             <h3 className="mt-4 font-semibold">Banking e adquirência independentes</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Conta bancária, cartão, adquirência, payout e limites dependem de aprovação das instituições correspondentes e não são garantidos pela XPayments.
+              Conta bancária, cartão, adquirência, payout e limites dependem de aprovação das instituições correspondentes e não são garantidos pela XPay Expert.
             </p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-card/50 p-5">
@@ -247,16 +247,16 @@ export default function DedicatedServicesPage() {
 
         <footer className="mt-10 flex flex-col gap-4 border-t border-border/60 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold">XPayments Dedicated Services</p>
+            <p className="text-sm font-semibold">XPay Expert Dedicated Services</p>
             <p className="mt-1 text-xs text-muted-foreground">Ativação e validação comercial · WhatsApp +351 925 386 409</p>
           </div>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá. Pretendo receber informação sobre as estruturas dedicadas XPayments.")}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá. Pretendo receber informação sobre as estruturas dedicadas XPay Expert.")}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium hover:bg-muted"
           >
-            <MessageCircle className="h-4 w-4" /> Contactar XPayments
+            <MessageCircle className="h-4 w-4" /> Contactar XPay Expert
           </a>
         </footer>
       </div>

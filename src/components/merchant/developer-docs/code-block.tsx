@@ -119,7 +119,7 @@ export function nodeSnippet(
   extraHeaders?: string
 ): CodeSnippet {
   const headers: Record<string, string> = {
-    Authorization: "`Bearer ${process.env.XPAYMENTS_API_KEY}`",
+    Authorization: "`Bearer ${process.env.XPay Expert_API_KEY}`",
     "Content-Type": "application/json",
   };
   if (extraHeaders) headers[extraHeaders.split(":")[0].trim()] = extraHeaders.split(":").slice(1).join(":").trim();
@@ -144,7 +144,7 @@ export function phpSnippet(
   extraHeaders?: string
 ): CodeSnippet {
   const headerArr = [
-    "'Authorization: Bearer ' . getenv('XPAYMENTS_API_KEY')",
+    "'Authorization: Bearer ' . getenv('XPay Expert_API_KEY')",
     "'Content-Type: application/json'",
   ];
   if (extraHeaders) headerArr.push(`'${extraHeaders}'`);

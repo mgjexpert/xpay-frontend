@@ -94,7 +94,7 @@ export function ErrorsSection() {
     <DocSection id="errors" icon={AlertTriangle} title="Erros">
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
-          Quando uma requisição falha, a XPayments API retorna um objeto de erro padronizado:
+          Quando uma requisição falha, a XPay Expert API retorna um objeto de erro padronizado:
         </p>
         <div className="mt-3">
           <CodeBlock code={ERROR_OBJECT} lang="json" />

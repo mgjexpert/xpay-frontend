@@ -39,7 +39,7 @@ export interface StoreIntegration {
   connection: StoreIntegrationConnection | null;
   provider: StoreIntegrationProvider | null;
   observer: StoreIntegrationObserver;
-  webhookManagement: "PROVIDER_DIRECT" | "XPAYMENTS" | "LEGACY";
+  webhookManagement: "PROVIDER_DIRECT" | "XPAYMENTS" | "XPAY" | "LEGACY";
 }
 
 export interface StoreControlItem {
@@ -121,7 +121,7 @@ export interface WebhookV2 {
   storeId: string;
   storeCode: string;
   storeName: string;
-  deliveryMode: "PROVIDER_DIRECT" | "XPAYMENTS";
+  deliveryMode: "PROVIDER_DIRECT" | "XPAYMENTS" | "XPAY";
   url: string;
   events: string[];
   status: WebhookV2Status;

@@ -13,9 +13,9 @@ export const sdkSnippets: Record<string, string> = {
     "customer": "cus_001",
     "description": "Pro Plan — Annual"
   }'`,
-  node: `import { XPayments } from "@xpayments/node";
+  node: `import { XPay Expert } from "@XPay Expert/node";
 
-const xp = new XPayments(process.env.XP_SECRET_KEY);
+const xp = new XPay Expert(process.env.XP_SECRET_KEY);
 
 const payment = await xp.payments.create({
   amount: 4200,
@@ -26,9 +26,9 @@ const payment = await xp.payments.create({
 });
 
 console.log(payment.id, payment.status);`,
-  python: `import xpayments
+  python: `import XPay Expert
 
-xp = xpayments.Client(api_key="xp_live_...")
+xp = XPay Expert.Client(api_key="xp_live_...")
 
 payment = xp.payments.create(
     amount=4200,
@@ -42,7 +42,7 @@ print(payment.id, payment.status)`,
   php: `<?php
 require 'vendor/autoload.php';
 
-$xp = new XPayments\\Client(getenv('XP_SECRET_KEY'));
+$xp = new XPay Expert\\Client(getenv('XP_SECRET_KEY'));
 
 $payment = $xp->payments->create([
     'amount' => 4200,
@@ -58,7 +58,7 @@ echo $payment->id;`,
 import (
     "context"
     "fmt"
-    "github.com/xpayments/go-sdk/xp"
+    "github.com/XPay Expert/go-sdk/xp"
 )
 
 func main() {

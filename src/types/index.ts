@@ -1,5 +1,5 @@
 // ============================================================
-// XPayments — Domain Types
+// XPay Expert — Domain Types
 // ============================================================
 
 export type UserRole = "merchant" | "admin" | "guest";
@@ -57,6 +57,7 @@ export interface AuthEnvelope {
       id: string;
       name: string;
       email: string;
+      role?: string;
     };
   };
   error?: {
@@ -721,7 +722,7 @@ export interface MoneyConversion {
   settlementAmount: number;
   settlementCurrency: string;
   exchangeRate?: number;
-  exchangeRateSource?: "provider" | "xpayments" | "external";
+  exchangeRateSource?: "provider" | "xpay" | "external";
   convertedAt?: string;
 }
 

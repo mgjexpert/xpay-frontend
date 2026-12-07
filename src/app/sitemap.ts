@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE = "https://xpayments.digital";
+const SITE = "https://xpay.expert";
 const now = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {

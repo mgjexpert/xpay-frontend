@@ -133,7 +133,7 @@ export function PaymentsSection() {
           <tbody>
             {[
               { field: "success", type: "Boolean", desc: "true se a requisição foi processada" },
-              { field: "transactionId", type: "String", desc: "ID único da transação na XPayments" },
+              { field: "transactionId", type: "String", desc: "ID único da transação na XPay Expert" },
               { field: "reference", type: "String", desc: "Referência enviada no request" },
               { field: "status", type: "String", desc: "Estado atual da transação" },
               { field: "method", type: "String", desc: "Método de pagamento utilizado" },
@@ -235,7 +235,7 @@ export function PaymentsSection() {
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
           Utilize o campo <InlineCode>reference</InlineCode> para garantir idempotência. Se enviar
-          a mesma referência duas vezes para o mesmo método e valor, a XPayments retorna a
+          a mesma referência duas vezes para o mesmo método e valor, a XPay Expert retorna a
           transação existente sem criar uma nova cobrança.
         </p>
       </Card>

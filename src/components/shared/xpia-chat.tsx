@@ -25,7 +25,7 @@ export function XpIAChat({ open, onClose }: XpIAChatProps) {
     {
       id: "welcome",
       role: "assistant",
-      content: "Olá! Sou a XpIA, a assistente IA da XPayments. Posso ajudar com pagamentos, FX, onboarding, integração API e muito mais. Como posso ajudar?",
+      content: "Olá! Sou a XpIA, a assistente IA da XPay Expert. Posso ajudar com pagamentos, FX, onboarding, integração API e muito mais. Como posso ajudar?",
       timestamp: Date.now(),
     },
   ]);
@@ -79,7 +79,7 @@ export function XpIAChat({ open, onClose }: XpIAChatProps) {
       const fallbackMsg: Message = {
         id: `a-${Date.now()}`,
         role: "assistant",
-        content: "Estou temporariamente indisponível para chat em tempo real. Para urgências, contacte-nos via Telegram (@XPay_Digital), WhatsApp (+55 62 99288-7416) ou email (contact@xpayments.digital).",
+        content: "Estou temporariamente indisponível para chat em tempo real. Para urgências, contacte-nos via Telegram (@XPay_Digital), WhatsApp (+55 62 99288-7416) ou email (contact@xpay.expert).",
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, fallbackMsg]);

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { AppProviders } from "@/providers/app-providers";
+import { WebChatWidget } from "@/components/support/WebChatWidget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,29 +18,29 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://xpayments.digital";
-const APP_NAME = "XPayments";
+const SITE_URL = "https://xpay.expert";
+const APP_NAME = "XPay Expert";
 const APP_DESCRIPTION =
-  "XPayments is the enterprise fintech platform for global payments, FX, treasury and risk. Accept cards, Pix, MBWay and crypto with one unified API. PCI DSS Level 1, SOC 2 Type II, 99.99% uptime.";
+  "XPay Expert is the global payments infrastructure platform for orchestration, multi-currency ledger, instant settlements, FX, treasury and risk. Accept cards, Pix, MB WAY, Apple Pay and Google Pay with one unified API.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "XPayments — Enterprise Payments Infrastructure",
-    template: "%s · XPayments",
+    default: "XPay Expert — Global Payments Infrastructure",
+    template: "%s · XPay Expert",
   },
   description: APP_DESCRIPTION,
   applicationName: APP_NAME,
   generator: "Next.js",
   keywords: [
-    "XPayments",
+    "XPay",
+    "XPay Expert",
     "payments",
     "payment API",
     "fintech",
     "payment gateway",
     "Pix",
-    "MBWay",
-    "crypto payments",
+    "MB WAY",
     "treasury",
     "FX",
     "foreign exchange",
@@ -47,26 +48,22 @@ export const metadata: Metadata = {
     "payment processing",
     "merchant account",
     "payment orchestration",
-    "Stripe alternative",
-    "Adyen alternative",
-    "open banking",
-    "chargeback protection",
     "PCI DSS",
     "SOC 2",
   ],
-  authors: [{ name: "XPayments, Inc.", url: SITE_URL }],
-  creator: "XPayments, Inc.",
-  publisher: "XPayments, Inc.",
+  authors: [{ name: "XPay Expert", url: SITE_URL }],
+  creator: "XPay Expert",
+  publisher: "XPay Expert",
   category: "Finance",
-  classification: "Financial Services / Payments Infrastructure",
+  classification: "Financial Services / Global Payments Infrastructure",
 
   alternates: {
     canonical: SITE_URL,
     languages: {
-      "en": SITE_URL,
+      en: SITE_URL,
       "pt-BR": `${SITE_URL}/?lang=pt-BR`,
-      "fr": `${SITE_URL}/?lang=fr`,
-      "es": `${SITE_URL}/?lang=es`,
+      fr: `${SITE_URL}/?lang=fr`,
+      es: `${SITE_URL}/?lang=es`,
       "x-default": SITE_URL,
     },
   },
@@ -77,26 +74,26 @@ export const metadata: Metadata = {
     alternateLocale: ["pt_BR", "fr_FR", "es_ES"],
     url: SITE_URL,
     siteName: APP_NAME,
-    title: "XPayments — Enterprise Payments Infrastructure",
+    title: "XPay Expert — Global Payments Infrastructure",
     description: APP_DESCRIPTION,
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 1200,
-        alt: "XPayments — Enterprise Payments Infrastructure",
-        type: "image/png",
+        url: "/xpay-logo.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "XPay Expert — Global Payments Infrastructure",
+        type: "image/jpeg",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    site: "@xpayments",
-    creator: "@xpayments",
-    title: "XPayments — Enterprise Payments Infrastructure",
+    site: "@xpayexpert",
+    creator: "@xpayexpert",
+    title: "XPay Expert — Global Payments Infrastructure",
     description: APP_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/xpay-logo.jpg"],
   },
 
   robots: {
@@ -115,10 +112,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/xpay-logo.jpg", type: "image/jpeg" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/xpay-logo.jpg", type: "image/jpeg" }],
     shortcut: ["/favicon.svg"],
   },
 
@@ -127,8 +123,8 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: APP_NAME,
-    statusBarStyle: "black-translucent",
-    startupImage: ["/apple-touch-icon.png"],
+    statusBarStyle: "default",
+    startupImage: ["/xpay-logo.jpg"],
   },
 
   formatDetection: {
@@ -137,29 +133,23 @@ export const metadata: Metadata = {
     address: false,
   },
 
-  verification: {
-    // Replace with real codes when available
-    google: "verify-google-xpayments",
-  },
-
   other: {
-    // JSON-LD structured data
     "application-name": APP_NAME,
-    "theme-color": "#0B1220",
+    "theme-color": "#ffffff",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1220" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
   ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
   viewportFit: "cover",
-  colorScheme: "dark light",
+  colorScheme: "light dark",
 };
 
 const jsonLd = {
@@ -168,15 +158,10 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "XPayments, Inc.",
+      name: "XPay Expert",
       url: SITE_URL,
-      logo: `${SITE_URL}/icon-512.png`,
+      logo: `${SITE_URL}/xpay-logo.jpg`,
       description: APP_DESCRIPTION,
-      sameAs: [
-        "https://twitter.com/xpayments",
-        "https://github.com/nexflowx-hub/xpayments.digital",
-        "https://www.linkedin.com/company/xpayments",
-      ],
     },
     {
       "@type": "WebApplication",
@@ -192,14 +177,13 @@ const jsonLd = {
         priceCurrency: "EUR",
       },
       featureList: [
-        "Accept cards, Pix, MBWay, Apple Pay, Google Pay and crypto",
-        "Multi-currency wallets (EUR, USD, BRL, GBP, USDT, BTC)",
+        "Accept cards, Pix, MB WAY, Apple Pay, Google Pay and SEPA",
+        "Multi-currency wallets (EUR, USD, BRL, GBP)",
         "FX & treasury management",
         "Real-time risk engine with chargeback protection",
         "Developer portal with API keys, webhooks and SDKs",
         "Commerce: stores, products, payment links, invoices, subscriptions",
-        "Admin platform: merchant management, KYC, system health",
-        "PCI DSS Level 1, SOC 2 Type II compliant",
+        "Admin platform: merchant management, global transactions, system health",
       ],
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -232,9 +216,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          {children}
+          <WebChatWidget />
+        </AppProviders>
         <Toaster />
-        <SonnerToaster position="bottom-right" theme="dark" />
+        <SonnerToaster position="bottom-right" richColors />
       </body>
     </html>
   );

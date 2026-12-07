@@ -155,7 +155,7 @@ export default function WebhooksLegacyScopedPage({ allowedStoreIds }: { allowedS
   const copySecret = async (secret: string) => {
     try {
       await navigator.clipboard.writeText(secret);
-      toast.success("Signing secret XPayments copiado");
+      toast.success("Signing secret XPay Expert copiado");
     } catch {
       toast.error("Não foi possível copiar o signing secret");
     }
@@ -167,7 +167,7 @@ export default function WebhooksLegacyScopedPage({ allowedStoreIds }: { allowedS
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Webhooks"
-        description="Endpoints Merchant Delivery assinados pelo XPayments, separados por Store."
+        description="Endpoints Merchant Delivery assinados pelo XPay Expert, separados por Store."
         actions={
           <Button size="sm" className="gap-1.5" onClick={() => setCreateOpen(true)} disabled={legacyStores.length === 0}>
             <Plus className="h-3.5 w-3.5" /> Novo endpoint
@@ -179,9 +179,9 @@ export default function WebhooksLegacyScopedPage({ allowedStoreIds }: { allowedS
         <div className="flex items-start gap-3">
           <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <div className="space-y-1">
-            <p className="font-medium text-foreground">Signing secret XPayments → Merchant</p>
+            <p className="font-medium text-foreground">Signing secret XPay Expert → Merchant</p>
             <p>
-              O secret é ocultado por padrão e só é carregado quando clicar em Revelar. Use-o apenas no backend do seu sistema para validar a assinatura HMAC do header <code className="font-mono">x-nexflowx-signature</code>. Nunca o exponha no browser.
+              O secret é ocultado por padrão e só é carregado quando clicar em Revelar. Use-o apenas no backend do seu sistema para validar a assinatura HMAC do header <code className="font-mono">x-XPay Expert-signature</code>. Nunca o exponha no browser.
             </p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function WebhooksLegacyScopedPage({ allowedStoreIds }: { allowedS
           <EmptyState
             icon={Webhook}
             title="Nenhum webhook configurado"
-            description="Crie um endpoint HTTPS para receber notificações assinadas do XPayments."
+            description="Crie um endpoint HTTPS para receber notificações assinadas do XPay Expert."
             action={legacyStores.length > 0 ? <Button size="sm" onClick={() => setCreateOpen(true)}>Criar endpoint</Button> : undefined}
           />
         </Card>
@@ -225,7 +225,7 @@ export default function WebhooksLegacyScopedPage({ allowedStoreIds }: { allowedS
                       <div className="mb-2 flex items-center justify-between gap-3">
                         <div>
                           <p className="text-xs font-medium">Signing secret</p>
-                          <p className="text-[10px] text-muted-foreground">XPayments → Merchant · HMAC-SHA256</p>
+                          <p className="text-[10px] text-muted-foreground">XPay Expert → Merchant · HMAC-SHA256</p>
                         </div>
                         <Badge variant="outline" className="text-[9px]">SENSITIVE</Badge>
                       </div>
@@ -348,7 +348,7 @@ function LegacyEditor({
           <DialogTitle>{mode === "create" ? "Novo webhook" : "Editar webhook"}</DialogTitle>
           <DialogDescription>
             {mode === "create"
-              ? "O XPayments gera automaticamente um signing secret exclusivo para este endpoint."
+              ? "O XPay Expert gera automaticamente um signing secret exclusivo para este endpoint."
               : "Atualize a URL e os eventos. O signing secret atual não é alterado."}
           </DialogDescription>
         </DialogHeader>
@@ -364,7 +364,7 @@ function LegacyEditor({
           </div>
           <div className="flex flex-col gap-1.5">
             <Label>Endpoint HTTPS</Label>
-            <Input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.merchant.com/xpayments/events" />
+            <Input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.merchant.com/XPay Expert/events" />
           </div>
           <div className="flex flex-col gap-2">
             <Label>Eventos</Label>

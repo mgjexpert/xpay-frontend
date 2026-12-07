@@ -1,5 +1,5 @@
 /**
- * XPayments — Centralized Storage Module
+ * XPay Expert — Centralized Storage Module
  *
  * All storage keys, versioning, migration and cleanup logic lives here.
  * No other file in the project should reference localStorage directly.
@@ -15,7 +15,7 @@ export const XP_STORAGE_KEYS = {
 export const LEGACY_STORAGE_KEYS = [
   "xp-auth",
   "xp-local",
-  "xpayments-auth",
+  "xp-legacy-auth",
   "auth-storage",
   "xp-store",
   "xp_access_token",

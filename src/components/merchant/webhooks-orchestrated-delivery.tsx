@@ -122,7 +122,7 @@ export default function OrchestratedMerchantDelivery({ stores }: { stores: Store
             <h2 className="text-sm font-semibold">Merchant Delivery · ORCHESTRATED</h2>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Configure o endpoint HTTPS que recebe notificações XPayments → Merchant. Estes endpoints não alteram os webhooks Stripe internos.
+            Configure o endpoint HTTPS que recebe notificações XPay Expert → Merchant. Estes endpoints não alteram os webhooks Stripe internos.
           </p>
         </div>
         <Button size="sm" className="gap-1.5" onClick={() => setCreateOpen(true)}>
@@ -171,7 +171,7 @@ export default function OrchestratedMerchantDelivery({ stores }: { stores: Store
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {(hook.events ?? []).map((event) => <Badge key={event} variant="outline" className="font-mono text-[9px]">{event}</Badge>)}
               </div>
-              <p className="mt-3 text-[11px] text-muted-foreground">Assinatura: <span className="font-mono">x-nexflowx-signature</span> · HMAC-SHA256</p>
+              <p className="mt-3 text-[11px] text-muted-foreground">Assinatura: <span className="font-mono">x-XPay Expert-signature</span> · HMAC-SHA256</p>
             </Card>
           ))}
         </div>
@@ -181,7 +181,7 @@ export default function OrchestratedMerchantDelivery({ stores }: { stores: Store
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{editHook ? "Editar endpoint Merchant" : "Novo endpoint Merchant"}</DialogTitle>
-            <DialogDescription>Entrega XPayments → Merchant. Não cria nem altera endpoints Stripe.</DialogDescription>
+            <DialogDescription>Entrega XPay Expert → Merchant. Não cria nem altera endpoints Stripe.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
@@ -193,7 +193,7 @@ export default function OrchestratedMerchantDelivery({ stores }: { stores: Store
             </div>
             <div className="space-y-1.5">
               <Label>Endpoint HTTPS</Label>
-              <Input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.merchant.com/webhooks/xpayments" />
+              <Input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://api.merchant.com/webhooks/XPay Expert" />
             </div>
             <div className="space-y-2">
               <Label>Eventos</Label>

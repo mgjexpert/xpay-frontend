@@ -11,7 +11,7 @@ import {
 } from "@/lib/storage/xp-storage";
 
 export type SessionStatus = "hydrating" | "checking" | "authenticated" | "unauthenticated";
-export const XP_ONBOARDING_SESSION_KEY = "xpayments:onboarding:new-merchant";
+export const XP_ONBOARDING_SESSION_KEY = "XPay Expert:onboarding:new-merchant";
 
 interface AuthState {
   user: User | null;

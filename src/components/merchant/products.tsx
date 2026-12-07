@@ -181,7 +181,7 @@ export default function ProductsPage() {
                     onChange={(e) =>
                       setForm((f) => ({ ...f, description: e.target.value }))
                     }
-                    placeholder="Annual subscription to XPayments Pro"
+                    placeholder="Annual subscription to XPay Expert Pro"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">

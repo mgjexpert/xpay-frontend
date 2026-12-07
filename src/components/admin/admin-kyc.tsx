@@ -400,7 +400,7 @@ function DocumentPreview({ doc, review }: { doc: KycDocument; review: KycReview 
             <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-zinc-400">
-                  XPayments · Document Verification
+                  XPay Expert · Document Verification
                 </p>
                 <p className="mt-0.5 text-sm font-bold">{meta.label}</p>
               </div>

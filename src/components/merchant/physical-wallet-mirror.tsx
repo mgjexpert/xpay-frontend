@@ -59,7 +59,7 @@ function SettlementWalletCard({ wallet }: { wallet: TreasuryWallet }) {
                 <p className="text-sm font-semibold">{wallet.label || wallet.code}</p>
                 <span className="rounded-full border border-emerald-500/20 bg-emerald-500/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">Física</span>
               </div>
-              <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">{wallet.code} · {wallet.currency} · {wallet.ecosystem || "XPayments Treasury"}</p>
+              <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">{wallet.code} · {wallet.currency} · {wallet.ecosystem || "XPay Expert Treasury"}</p>
             </div>
           </div>
           <ShieldCheck className="h-4 w-4 text-cyan-300/80" />
@@ -74,7 +74,7 @@ function SettlementWalletCard({ wallet }: { wallet: TreasuryWallet }) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-cyan-500/10 pt-4">
           <p className="max-w-md text-[10px] leading-relaxed text-muted-foreground">
-            {isBrl ? "Conta BRL de settlement operacional. Conversões, custos e créditos são validados manualmente pela XPayments." : "Conta de settlement física separada do ledger contabilístico."}
+            {isBrl ? "Conta BRL de settlement operacional. Conversões, custos e créditos são validados manualmente pela XPay Expert." : "Conta de settlement física separada do ledger contabilístico."}
           </p>
           {target ? (
             <Button asChild variant="outline" size="sm" className="border-cyan-500/25 bg-cyan-500/[0.05] text-cyan-200 hover:bg-cyan-500/10">
@@ -115,7 +115,7 @@ function BlockedWalletCard({ wallet }: { wallet: TreasuryWallet }) {
 
         <div className="mt-4 border-t border-amber-500/10 pt-4">
           <p className="text-[10px] leading-relaxed text-muted-foreground">
-            Fundos retidos por decisão operacional. Não estão disponíveis para payout ou conversão enquanto o bloqueio não for libertado manualmente pela XPayments. Cada moeda permanece segregada e não é somada a outras moedas.
+            Fundos retidos por decisão operacional. Não estão disponíveis para payout ou conversão enquanto o bloqueio não for libertado manualmente pela XPay Expert. Cada moeda permanece segregada e não é somada a outras moedas.
           </p>
         </div>
       </div>
@@ -172,7 +172,7 @@ export function PhysicalWalletMirror() {
             <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-2 text-cyan-300"><WalletCards className="h-5 w-5" /></div>
             <div>
               <p className="text-sm font-semibold">Treasury Wallet</p>
-              <p className="mt-1 text-xs text-muted-foreground">Aguarda disponibilização do read-model Treasury no XPayments Core. Nenhum saldo contabilístico é apresentado como saldo físico.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Aguarda disponibilização do read-model Treasury no XPay Expert Core. Nenhum saldo contabilístico é apresentado como saldo físico.</p>
             </div>
           </div>
         </Card>

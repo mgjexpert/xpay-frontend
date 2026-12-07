@@ -27,8 +27,8 @@ const CONTACT_CHANNELS = [
   {
     id: "telegram-manager",
     label: "Telegram Manager",
-    value: "@XPayments_Manager",
-    url: "https://t.me/XPayments_Manager",
+    value: "@XPay Expert_Manager",
+    url: "https://t.me/XPay Expert_Manager",
     desc: "Suporte direto com o gerente de conta.",
     icon: Send,
     accent: "text-sky-400 bg-sky-500/10",
@@ -45,7 +45,7 @@ const CONTACT_CHANNELS = [
   {
     id: "telegram-group",
     label: "Telegram Group",
-    value: "Comunidade XPayments",
+    value: "Comunidade XPay Expert",
     url: "https://t.me/+U9MLAD55gpNhYjE5",
     desc: "Discuta com outros merchants e a equipe.",
     icon: Users,
@@ -76,7 +76,7 @@ export default function SupportPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t("nav.support")}
-        description="Entre em contato com a equipe XPayments e acesse recursos."
+        description="Entre em contato com a equipe XPay Expert e acesse recursos."
         actions={
           <Button variant="outline" size="sm" className="gap-1.5" asChild>
             <a href="https://wa.me/5562994091930" target="_blank" rel="noreferrer">

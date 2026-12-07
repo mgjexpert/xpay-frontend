@@ -48,7 +48,7 @@ const nodeExample = [
   "  {",
   "    method: \"POST\",",
   "    headers: {",
-  "      Authorization: `Bearer ${process.env.XPAYMENTS_API_KEY}`,",
+  "      Authorization: `Bearer ${process.env.XPay Expert_API_KEY}`,",
   "      \"Content-Type\": \"application/json\",",
   "    },",
   "    body: JSON.stringify({",
@@ -72,7 +72,7 @@ const nodeExample = [
 
 const webhookVerify = `import crypto from "node:crypto";
 
-export function verifyXPaymentsWebhook(rawBody, signature, secret) {
+export function verifyXPay ExpertWebhook(rawBody, signature, secret) {
   const expected = crypto
     .createHmac("sha256", secret)
     .update(rawBody)
@@ -127,7 +127,7 @@ const methods = [
     id: "bizum",
     name: "Bizum",
     badge: "EUR · bank_app",
-    requirement: "Telefone espanhol válido (+34...). O runtime XPayments aceita Bizum em EUR e aplica os limites configurados da Store.",
+    requirement: "Telefone espanhol válido (+34...). O runtime XPay Expert aceita Bizum em EUR e aplica os limites configurados da Store.",
     request: `{
   "amount": 500,
   "currency": "EUR",
@@ -236,7 +236,7 @@ const methods = [
     "expiresInSeconds": 60
   }
 }`,
-    note: "O cliente tem 60 segundos para autorizar depois de iniciar o pagamento. Envie o código ao XPayments imediatamente.",
+    note: "O cliente tem 60 segundos para autorizar depois de iniciar o pagamento. Envie o código ao XPay Expert imediatamente.",
   },
 ] as const;
 
@@ -267,7 +267,7 @@ export default function S2SDocsPage() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <XSymbol className="h-8 w-8" />
-            <div><p className="text-sm font-semibold text-white">XPayments</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Developer Docs</p></div>
+            <div><p className="text-sm font-semibold text-white">XPay Expert</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Developer Docs</p></div>
           </Link>
           <div className="flex items-center gap-2">
             <a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs font-medium text-emerald-300 sm:inline-flex"><Radio className="h-3.5 w-3.5" /> API Status</a>
@@ -280,7 +280,7 @@ export default function S2SDocsPage() {
         <section className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1.3fr_.7fr] lg:items-end">
           <div>
             <div className="mb-5 flex flex-wrap gap-2"><Pill>API v1 S2S Stable</Pill><Pill>Server-to-Server</Pill><Pill>Live + Sandbox</Pill><Pill>Documentação pública</Pill></div>
-            <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">Integração de pagamentos XPayments<span className="block text-blue-400">API S2S</span></h1>
+            <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">Integração de pagamentos XPay Expert<span className="block text-blue-400">API S2S</span></h1>
             <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">Guia técnico para integrar MB WAY, Bizum, Multibanco, Bancontact e BLIK pelo backend do Merchant.</p>
           </div>
           <Panel>
@@ -295,7 +295,7 @@ export default function S2SDocsPage() {
         </nav>
 
         <section id="quickstart" className="scroll-mt-32 border-b border-white/10 py-14">
-          <SectionTitle eyebrow="01 · Quickstart" title="Do zero ao primeiro PaymentIntent" description="A integração é backend-only. A API Key identifica uma Store XPayments e define o ambiente e permissões disponíveis." />
+          <SectionTitle eyebrow="01 · Quickstart" title="Do zero ao primeiro PaymentIntent" description="A integração é backend-only. A API Key identifica uma Store XPay Expert e define o ambiente e permissões disponíveis." />
           <div className="grid gap-4 md:grid-cols-5">
             {[[KeyRound,"1","Obter API Key","Crie uma chave da Store com payments_write."],[Code2,"2","POST charge","Envie amount em unidade mínima e uma reference única."],[MonitorCog,"3","Tratar action","bank_app, redirect ou referência Multibanco."],[Webhook,"4","Receber webhook","Use o evento para atualizar o pedido no seu sistema."],[BadgeCheck,"5","Confirmar sucesso","Só payment_intent.succeeded confirma financeiramente."]].map(([Icon,n,title,text]) => <Panel key={String(n)}><div className="mb-4 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-300"><Icon className="h-4 w-4" /></div><p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Passo {String(n)}</p><p className="mt-1 text-sm font-semibold text-white">{String(title)}</p><p className="mt-2 text-xs leading-5 text-slate-400">{String(text)}</p></Panel>)}
           </div>
@@ -309,7 +309,7 @@ export default function S2SDocsPage() {
             <div className="space-y-4">
               <Panel>
                 <ol className="space-y-4 text-sm text-slate-300">
-                  <li className="flex gap-3"><span className="font-mono text-blue-400">01</span><span>No Dashboard XPayments abra <strong className="text-white">API Keys</strong>.</span></li>
+                  <li className="flex gap-3"><span className="font-mono text-blue-400">01</span><span>No Dashboard XPay Expert abra <strong className="text-white">API Keys</strong>.</span></li>
                   <li className="flex gap-3"><span className="font-mono text-blue-400">02</span><span>Clique <strong className="text-white">Create API key</strong> e selecione a Store correta.</span></li>
                   <li className="flex gap-3"><span className="font-mono text-blue-400">03</span><span>Selecione <strong className="text-white">Test</strong> ou <strong className="text-white">Live</strong>.</span></li>
                   <li className="flex gap-3"><span className="font-mono text-blue-400">04</span><span>Ative <code className="rounded bg-white/5 px-1.5 py-0.5 text-blue-200">payments_write</code>.</span></li>
@@ -323,7 +323,7 @@ export default function S2SDocsPage() {
             <div className="rounded-2xl border border-blue-500/20 bg-[#0b111d] p-4 shadow-2xl shadow-blue-950/20">
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3"><div><p className="text-sm font-semibold text-white">API Keys</p><p className="text-[11px] text-slate-500">Prévia sanitizada do Dashboard · dados fictícios</p></div><span className="rounded-md bg-blue-500 px-2.5 py-1.5 text-[11px] font-semibold text-white">+ Create API key</span></div>
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><div className="grid gap-4 sm:grid-cols-2"><div><p className="text-[10px] uppercase tracking-wider text-slate-500">Store</p><p className="mt-1 text-sm text-white">ACME Portugal</p><p className="font-mono text-[10px] text-slate-500">ACME-PT-ORCH</p></div><div><p className="text-[10px] uppercase tracking-wider text-slate-500">Environment</p><span className="mt-1 inline-flex rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] text-emerald-300">Live</span></div><div><p className="text-[10px] uppercase tracking-wider text-slate-500">Key</p><p className="mt-1 font-mono text-xs text-slate-300">xp_live_a12b••••9f30</p></div><div><p className="text-[10px] uppercase tracking-wider text-slate-500">Scopes</p><span className="mt-1 inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-1 font-mono text-[10px] text-blue-300">payments_write</span></div></div></div>
-              <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-amber-200"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" /> Chaves XPAYMENTS não são chaves Stripe. Nunca envie sk_live_ ou sk_test_ ao Merchant.</div>
+              <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-amber-200"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" /> Chaves XPay Expert não são chaves Stripe. Nunca envie sk_live_ ou sk_test_ ao Merchant.</div>
             </div>
           </div>
         </section>
@@ -345,10 +345,10 @@ export default function S2SDocsPage() {
         </section>
 
         <section id="webhooks" className="scroll-mt-32 border-b border-white/10 py-14">
-          <SectionTitle eyebrow="05 · Webhooks" title="Receber o estado definitivo" description="Configure um endpoint HTTPS por Store ORCHESTRATED para receber XPayments → Merchant. Estes endpoints são separados dos webhooks Stripe internos." />
+          <SectionTitle eyebrow="05 · Webhooks" title="Receber o estado definitivo" description="Configure um endpoint HTTPS por Store ORCHESTRATED para receber XPay Expert → Merchant. Estes endpoints são separados dos webhooks Stripe internos." />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-4"><Panel><p className="text-sm font-semibold text-white">Configuração no Dashboard</p><ol className="mt-4 space-y-3 text-sm text-slate-300"><li>1. Abra <strong className="text-white">Webhooks & API</strong>.</li><li>2. Em <strong className="text-white">Merchant Delivery · ORCHESTRATED</strong>, clique <strong className="text-white">Novo endpoint Merchant</strong>.</li><li>3. Selecione a Store e introduza uma URL HTTPS.</li><li>4. Ative os quatro eventos suportados.</li><li>5. Guarde o signing secret e valide o header em cada chamada.</li></ol></Panel><CodeBlock code={`payment_intent.succeeded\npayment_intent.payment_failed\npayment_intent.processing\npayment_intent.canceled`} label="Eventos Merchant" /><CodeBlock code={webhookPayload} label="Payload" /></div>
-            <div className="space-y-4"><div className="rounded-2xl border border-blue-500/20 bg-[#0b111d] p-4"><div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3"><div><p className="text-sm font-semibold text-white">Merchant Delivery · ORCHESTRATED</p><p className="text-[11px] text-slate-500">Prévia sanitizada · dados fictícios</p></div><span className="rounded-md bg-blue-500 px-2.5 py-1.5 text-[11px] font-semibold">+ Novo endpoint Merchant</span></div><div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold text-white">ACME Portugal</span><Pill>ACME-PT-ORCH</Pill><span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] text-emerald-300">active</span></div><p className="mt-3 break-all font-mono text-xs text-slate-400">https://api.merchant.example/webhooks/xpayments</p><div className="mt-3 flex flex-wrap gap-1.5">{["succeeded","failed","processing","canceled"].map(v => <Pill key={v}>{v}</Pill>)}</div><p className="mt-4 text-[11px] text-slate-500">Assinatura: <span className="font-mono text-slate-300">x-nexflowx-signature</span> · HMAC-SHA256</p></div></div><CodeBlock code={webhookVerify} label="Node.js · validar assinatura" /></div>
+            <div className="space-y-4"><div className="rounded-2xl border border-blue-500/20 bg-[#0b111d] p-4"><div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3"><div><p className="text-sm font-semibold text-white">Merchant Delivery · ORCHESTRATED</p><p className="text-[11px] text-slate-500">Prévia sanitizada · dados fictícios</p></div><span className="rounded-md bg-blue-500 px-2.5 py-1.5 text-[11px] font-semibold">+ Novo endpoint Merchant</span></div><div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold text-white">ACME Portugal</span><Pill>ACME-PT-ORCH</Pill><span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] text-emerald-300">active</span></div><p className="mt-3 break-all font-mono text-xs text-slate-400">https://api.merchant.example/webhooks/XPay Expert</p><div className="mt-3 flex flex-wrap gap-1.5">{["succeeded","failed","processing","canceled"].map(v => <Pill key={v}>{v}</Pill>)}</div><p className="mt-4 text-[11px] text-slate-500">Assinatura: <span className="font-mono text-slate-300">x-XPay Expert-signature</span> · HMAC-SHA256</p></div></div><CodeBlock code={webhookVerify} label="Node.js · validar assinatura" /></div>
           </div>
           <div className="mt-5 grid gap-4 md:grid-cols-3"><Panel><p className="text-sm font-semibold text-white">amount no webhook</p><p className="mt-2 text-xs leading-5 text-slate-400">No request: <code>500</code> EUR. No webhook: <code>5</code> EUR.</p></Panel><Panel><p className="text-sm font-semibold text-white">Idempotência</p><p className="mt-2 text-xs leading-5 text-slate-400">Deduplique por <code>event + transaction_id</code> e responda HTTP 2xx rapidamente.</p></Panel><Panel><p className="text-sm font-semibold text-white">Confirmação</p><p className="mt-2 text-xs leading-5 text-slate-400">Nunca confirme pedido por redirect ou requires_action. Use <code>payment_intent.succeeded</code>.</p></Panel></div>
         </section>
@@ -364,7 +364,7 @@ export default function S2SDocsPage() {
           <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 sm:flex-row sm:items-center sm:justify-between"><div><div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-blue-400" /><p className="text-sm font-semibold text-white">Fluxo recomendado</p></div><p className="mt-2 text-sm text-slate-400">Comece numa Store Sandbox e mova o mesmo contrato para uma Store Live após validação.</p></div><a href="#quickstart" className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">Voltar ao Quickstart <ArrowRight className="h-4 w-4" /></a></div>
         </section>
 
-        <footer className="border-t border-white/10 py-8 text-xs text-slate-500"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 XPayments · Developer Documentation</p><div className="flex flex-wrap gap-4"><a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hover:text-slate-300">API Health</a><a href="/docs/xpayments-api-s2s-guide.html" className="hover:text-slate-300">Guia HTML</a><Link href="/support" className="hover:text-slate-300">Support</Link></div></div></footer>
+        <footer className="border-t border-white/10 py-8 text-xs text-slate-500"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 XPay Expert · Developer Documentation</p><div className="flex flex-wrap gap-4"><a href={API_DOMAIN + "/api/health"} target="_blank" rel="noreferrer" className="hover:text-slate-300">API Health</a><a href="/docs/XPay Expert-api-s2s-guide.html" className="hover:text-slate-300">Guia HTML</a><Link href="/support" className="hover:text-slate-300">Support</Link></div></div></footer>
       </div>
     </main>
   );

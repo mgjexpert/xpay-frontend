@@ -17,7 +17,7 @@ export default function ApiKeysEnhancedPage() {
             <BookOpen className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold">XPayments Developer Docs</h3>
+            <h3 className="text-sm font-semibold">XPay Expert Developer Docs</h3>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
               Store onboarding, API Keys, Merchant Webhooks, Native S2S, Checkout XPay,
               Stripe-compatible Direct, payment methods, OpenAPI, exemplos e idempotência.
@@ -25,7 +25,7 @@ export default function ApiKeysEnhancedPage() {
           </div>
         </div>
         <a
-          href="https://docs.xpayments.digital"
+          href="https://docs.xpay.expert"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-background/60 px-3 text-xs font-semibold transition hover:bg-background"

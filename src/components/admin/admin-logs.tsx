@@ -34,7 +34,7 @@ const SERVICES = ["payments", "wallets", "risk", "webhooks", "kyc", "fx", "auth"
 
 const TEMPLATES: { level: LogLevel; service: string; message: string }[] = [
   { level: "info", service: "payments", message: "Payment txn_{id} captured for €{amt}" },
-  { level: "info", service: "payments", message: "Authorization auth_{id} approved via xpayments rail" },
+  { level: "info", service: "payments", message: "Authorization auth_{id} approved via XPay Expert rail" },
   { level: "info", service: "wallets", message: "Wallet {wlt} credited €{amt} from settlement batch" },
   { level: "warn", service: "webhooks", message: "Webhook delivery to https://hooks.merchant.io/payments failed (502) — retry 2/5" },
   { level: "error", service: "webhooks", message: "Webhook delivery exhausted retries for evt_{id}, moved to DLQ" },
@@ -47,11 +47,11 @@ const TEMPLATES: { level: LogLevel; service: string; message: string }[] = [
   { level: "info", service: "auth", message: "OAuth token issued for merchant acct_{id} (scopes: read, write)" },
   { level: "error", service: "auth", message: "Refresh token rotation failed for session sess_{id} — re-login required" },
   { level: "info", service: "settlement", message: "Settlement batch batch_{id} settled: {cnt} transactions, €{amt} total" },
-  { level: "debug", service: "payments", message: "Routing decision: xpayments (cost {cost}€, approval 97.8%) chosen over stripe" },
+  { level: "debug", service: "payments", message: "Routing decision: XPay Expert (cost {cost}€, approval 97.8%) chosen over stripe" },
   { level: "debug", service: "wallets", message: "Balance check passed for wlt_{id} — available €{amt}" },
   { level: "warn", service: "payments", message: "Rate limit triggered for ip 10.0.{oct}.{oct} — 429 returned" },
   { level: "info", service: "webhooks", message: "Webhook evt_{id} delivered to https://api.example.com/hook (200, 142ms)" },
-  { level: "error", service: "payments", message: "Gateway xpayments returned 502 for txn_{id} — failover to stripe initiated" },
+  { level: "error", service: "payments", message: "Gateway XPay Expert returned 502 for txn_{id} — failover to stripe initiated" },
   { level: "debug", service: "risk", message: "ML model v2.4 inference completed in 38ms for txn_{id}" },
 ];
 

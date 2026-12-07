@@ -36,9 +36,9 @@ function verifyWebhookSignature(payload, signature, secret) {
 }
 
 // No seu handler:
-const signature = req.headers["x-nexflowx-signature"];
+const signature = req.headers["x-XPay Expert-signature"];
 const rawBody = req.rawBody; // string bruta do request
-const isValid = verifyWebhookSignature(rawBody, signature, process.env.XPAYMENTS_WEBHOOK_SECRET);
+const isValid = verifyWebhookSignature(rawBody, signature, process.env.XPay Expert_WEBHOOK_SECRET);
 
 if (!isValid) {
   return res.status(401).json({ error: "Invalid signature" });
@@ -51,7 +51,7 @@ export function WebhooksSection() {
     <DocSection id="webhooks" icon={Zap} title="Webhooks">
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
-          Como os pagamentos podem ser assíncronos, a XPayments API envia notificações via
+          Como os pagamentos podem ser assíncronos, a XPay Expert API envia notificações via
           POST para o webhook URL configurado na sua Store. Utilize webhooks para confirmar
           definitivamente o estado de uma transação.
         </p>
@@ -86,21 +86,21 @@ export function WebhooksSection() {
       <SubHeading>Verificação de Assinatura</SubHeading>
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="mb-3 text-sm text-muted-foreground">
-          Cada webhook inclui o cabeçalho <InlineCode>x-nexflowx-signature</InlineCode> contendo
+          Cada webhook inclui o cabeçalho <InlineCode>x-XPay Expert-signature</InlineCode> contendo
           uma assinatura HMAC-SHA256. Verifique esta assinatura para garantir a autenticidade do payload.
         </p>
         <CodeBlock code={VERIFY_NODE} lang="javascript" />
       </Card>
 
       <Callout variant="security" title="Sempre verifique a assinatura">
-        Nunca processe um webhook sem verificar <InlineCode>x-nexflowx-signature</InlineCode>.
+        Nunca processe um webhook sem verificar <InlineCode>x-XPay Expert-signature</InlineCode>.
         Sem a verificação, qualquer pessoa pode enviar payloads falsos para o seu endpoint.
       </Callout>
 
       <SubHeading>Idempotência de Webhooks</SubHeading>
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
-          A XPayments pode reenviar webhooks se não receber uma resposta 2xx. Para evitar
+          A XPay Expert pode reenviar webhooks se não receber uma resposta 2xx. Para evitar
           processamento duplicado, dedupe eventos usando a combinação{" "}
           <InlineCode>event</InlineCode> + <InlineCode>transaction_id</InlineCode>.
         </p>
@@ -133,7 +133,7 @@ export function WebhooksSection() {
       <SubHeading>Retries</SubHeading>
       <Card className="border-border/60 bg-card/60 p-5 backdrop-blur-xl">
         <p className="text-sm text-muted-foreground">
-          Se o seu endpoint não retornar um status HTTP 2xx, a XPayments tentará reenviar o webhook
+          Se o seu endpoint não retornar um status HTTP 2xx, a XPay Expert tentará reenviar o webhook
           com backoff exponencial. Certifique-se de que o endpoint responde rapidamente e que
           o processamento pesado é feito de forma assíncrona.
         </p>

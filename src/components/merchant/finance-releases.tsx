@@ -144,7 +144,7 @@ export default function FinanceReleasesPage() {
       />
 
       <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-300">
-        As datas são previsões informativas por moeda. Não existe conversão automática entre EUR, BRL, GBP ou PLN. A disponibilização e os payouts permanecem sujeitos à validação operacional da XPayments.
+        As datas são previsões informativas por moeda. Não existe conversão automática entre EUR, BRL, GBP ou PLN. A disponibilização e os payouts permanecem sujeitos à validação operacional da XPay Expert.
       </div>
 
       {isLoading ? (

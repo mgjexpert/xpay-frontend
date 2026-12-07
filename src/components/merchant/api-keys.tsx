@@ -112,7 +112,7 @@ export default function ApiKeysPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="API Keys"
-        description="Credenciais por Store para integrações XPayments. payments_write é disponibilizado apenas para Stores ORCHESTRATED ativas."
+        description="Credenciais por Store para integrações XPay Expert. payments_write é disponibilizado apenas para Stores ORCHESTRATED ativas."
         actions={
           <Button size="sm" className="gap-1.5" onClick={() => setCreateOpen(true)} disabled={writableStores.length === 0}>
             <Plus className="h-3.5 w-3.5" /> Create API key

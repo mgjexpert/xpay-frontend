@@ -31,7 +31,7 @@ const stripeOriginal = `curl https://api.stripe.com/v1/payment_intents \\
   --data-urlencode "automatic_payment_methods[enabled]=true" \\
   --data-urlencode "metadata[merchant_reference]=order-12345"`;
 
-const elements = `// Server: create the PaymentIntent through XPayments.
+const elements = `// Server: create the PaymentIntent through XPay Expert.
 const body = new URLSearchParams();
 body.set("amount", "2500");
 body.set("currency", "eur");
@@ -51,10 +51,10 @@ const response = await fetch(
   }
 );
 
-if (!response.ok) throw new Error("XPAYMENTS_PAYMENT_INTENT_CREATE_FAILED");
+if (!response.ok) throw new Error("XPay Expert_PAYMENT_INTENT_CREATE_FAILED");
 const intent = await response.json();
 
-// Persist intent.id + intent.metadata.nexflowx_transaction_id server-side.
+// Persist intent.id + intent.metadata.XPay Expert_transaction_id server-side.
 
 // Browser: Stripe.js uses only the Store's browser-safe pk_*.
 const stripe = Stripe("pk_test_xxxxxxxxx");
@@ -74,7 +74,7 @@ export function StripeCompatibleSection() {
 
       <p className="max-w-4xl text-sm leading-6 text-muted-foreground">
         Compatibilidade para projetos baseados em Stripe v1 Payment Intents. O request continua form-encoded,
-        a autenticação server-side usa uma chave XPayments da Store e o routing segue a configuração
+        a autenticação server-side usa uma chave XPay Expert da Store e o routing segue a configuração
         ProviderAccount → ProviderConnection → GatewayVault. O fluxo de cartão foi validado end-to-end em TEST
         e num pagamento LIVE controlado, incluindo webhook Stripe verificado, Finance Core e WalletMovement.
       </p>
@@ -98,7 +98,7 @@ export function StripeCompatibleSection() {
           <ShieldCheck className="h-4 w-4 text-sky-300" />
           <h3 className="mt-3 text-sm font-semibold">Gateway isolation</h3>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            <code>sk_*</code>, <code>rk_*</code> e provider webhook secrets permanecem no GatewayVault XPayments.
+            <code>sk_*</code>, <code>rk_*</code> e provider webhook secrets permanecem no GatewayVault XPay Expert.
           </p>
         </Card>
       </div>
@@ -109,7 +109,7 @@ export function StripeCompatibleSection() {
           <div>
             <h3 className="text-sm font-semibold text-emerald-300">Fluxo certificado</h3>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Create PaymentIntent → Transaction XPayments → <code>nexflowx_transaction_id</code> → confirmação
+              Create PaymentIntent → Transaction XPay Expert → <code>XPay Expert_transaction_id</code> → confirmação
               Stripe.js → webhook Stripe verificado → Transaction <code>succeeded</code> → fee/net → WalletMovement
               exatamente uma vez. Retries do create usam <code>Idempotency-Key</code> estável.
             </p>
@@ -134,7 +134,7 @@ export function StripeCompatibleSection() {
           <CodeBlock code={stripeOriginal} lang="bash" />
         </div>
         <div>
-          <div className="mb-2 text-xs font-semibold text-sky-300">XPayments Stripe-compatible</div>
+          <div className="mb-2 text-xs font-semibold text-sky-300">XPay Expert Stripe-compatible</div>
           <CodeBlock code={createIntent} lang="bash" />
         </div>
       </div>
@@ -160,8 +160,8 @@ export function StripeCompatibleSection() {
       <div className="space-y-2">
         <h3 className="text-sm font-semibold">Payment Element no frontend do Merchant</h3>
         <p className="text-xs leading-5 text-muted-foreground">
-          O backend cria o PaymentIntent através de XPayments. O browser usa Stripe.js com a publishable key
-          <code> pk_* </code> disponibilizada para a Store. Nunca envie PAN/CVV ao backend XPayments.
+          O backend cria o PaymentIntent através de XPay Expert. O browser usa Stripe.js com a publishable key
+          <code> pk_* </code> disponibilizada para a Store. Nunca envie PAN/CVV ao backend XPay Expert.
         </p>
         <CodeBlock code={elements} lang="javascript" />
       </div>
@@ -173,8 +173,8 @@ export function StripeCompatibleSection() {
             <h3 className="text-sm font-semibold text-amber-200">Finalidade e Merchant webhook</h3>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
               Redirect, <code>return_url</code> e estado observado no browser são UX. Finalize o Order a partir do
-              estado XPayments/webhook Merchant. O contrato normalizado usa <code>x-nexflowx-signature</code> com
-              HMAC-SHA256 sobre o raw body. A XPayments não promete um outbound Stripe Event completo.
+              estado XPay Expert/webhook Merchant. O contrato normalizado usa <code>x-XPay Expert-signature</code> com
+              HMAC-SHA256 sobre o raw body. A XPay Expert não promete um outbound Stripe Event completo.
             </p>
           </div>
         </div>

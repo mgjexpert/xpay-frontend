@@ -5,7 +5,7 @@ export type ElementsConfig = {
   storeCode: string;
   storeName: string;
   available: boolean;
-  mode: "STRIPE_ELEMENTS_COMPAT" | "XPAYMENTS_EMBED";
+  mode: "STRIPE_ELEMENTS_COMPAT" | "XPAYMENTS_EMBED" | "XPAY_EMBED";
   environment?: string;
   publishableKey?: string;
   stripeAccountId?: string | null;

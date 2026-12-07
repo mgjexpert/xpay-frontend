@@ -116,7 +116,7 @@ export default function WebhooksVNextPage() {
     mutationFn: (id: string) => vnextApi.webhooksV2.remove(id),
     onSuccess: () => {
       refresh();
-      toast.success("Webhook removido no XPayments e no provider");
+      toast.success("Webhook removido no XPay Expert e no provider");
     },
     onError: (error: { message?: string }) => toast.error(error?.message || "Não foi possível remover o webhook"),
   });
@@ -164,7 +164,7 @@ export default function WebhooksVNextPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Webhooks & API"
-        description="OBSERVED usa eventos Stripe nativos e Provider Direct. ORCHESTRATED expõe apenas API Keys XPAYMENTS."
+        description="OBSERVED usa eventos Stripe nativos e Provider Direct. ORCHESTRATED expõe apenas API Keys XPay Expert."
         actions={
           <Button
             size="sm"
@@ -187,7 +187,7 @@ export default function WebhooksVNextPage() {
         <div className="space-y-3">
           <div>
             <h2 className="text-sm font-semibold">OBSERVED · Stripe Provider Direct</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Cada Store precisa de Provider Connection, Observer XPAYMENTS remoto e sync validado antes de operar.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Cada Store precisa de Provider Connection, Observer XPay Expert remoto e sync validado antes de operar.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {observedStores.map((store) => <ObservedReadinessCard key={store.id} store={store} />)}
@@ -198,8 +198,8 @@ export default function WebhooksVNextPage() {
       {orchestratedStores.length > 0 && (
         <div className="space-y-3">
           <div>
-            <h2 className="text-sm font-semibold">ORCHESTRATED · XPAYMENTS API</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Nenhuma credencial Stripe é apresentada neste modo. As integrações usam API Keys XPAYMENTS por Store.</p>
+            <h2 className="text-sm font-semibold">ORCHESTRATED · XPay Expert API</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Nenhuma credencial Stripe é apresentada neste modo. As integrações usam API Keys XPay Expert por Store.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {orchestratedStores.map((store) => (
@@ -348,7 +348,7 @@ function OrchestratedApiKeysCard({
 }) {
   const copy = async (value: string) => {
     await navigator.clipboard.writeText(value);
-    toast.success("API key XPAYMENTS copiada");
+    toast.success("API key XPay Expert copiada");
   };
 
   return (
@@ -359,7 +359,7 @@ function OrchestratedApiKeysCard({
       </div>
       <div className="mt-4 space-y-2">
         {loading ? <Skeleton className="h-16 w-full" /> : keys.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border/60 p-3 text-xs text-muted-foreground">Nenhuma API Key XPAYMENTS associada a esta Store.</div>
+          <div className="rounded-lg border border-dashed border-border/60 p-3 text-xs text-muted-foreground">Nenhuma API Key XPay Expert associada a esta Store.</div>
         ) : keys.map((key) => {
           const full = revealed?.id === key.id ? revealed.value : null;
           return (
@@ -440,7 +440,7 @@ function VNextWebhookCard({ webhook, secret, revealing, changingStatus, removing
           <AlertDialog>
             <AlertDialogTrigger asChild><Button size="sm" variant="ghost" className="gap-1.5 text-rose-400"><Trash2 className="h-3.5 w-3.5" /> Remover</Button></AlertDialogTrigger>
             <AlertDialogContent>
-              <AlertDialogHeader><AlertDialogTitle>Remover endpoint?</AlertDialogTitle><AlertDialogDescription>O endpoint remoto será removido do provider e o signing secret cifrado será eliminado do XPayments.</AlertDialogDescription></AlertDialogHeader>
+              <AlertDialogHeader><AlertDialogTitle>Remover endpoint?</AlertDialogTitle><AlertDialogDescription>O endpoint remoto será removido do provider e o signing secret cifrado será eliminado do XPay Expert.</AlertDialogDescription></AlertDialogHeader>
               <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={onRemove} disabled={removing}>{removing ? <Loader2 className="h-4 w-4 animate-spin" /> : "Remover endpoint"}</AlertDialogAction></AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

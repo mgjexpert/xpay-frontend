@@ -37,7 +37,7 @@ import { toast } from "sonner";
 import { useT } from "@/lib/i18n";
 
 const PAGE_SIZE = 10;
-const GATEWAYS = ["xpayments", "stripe-rail", "adyen", "checkout", "wise"];
+const GATEWAYS = ["XPay Expert", "stripe-rail", "adyen", "checkout", "wise"];
 const STATUSES = [
   { value: "all", label: "All statuses" },
   { value: "succeeded", label: "Succeeded" },

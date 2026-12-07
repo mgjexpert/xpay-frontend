@@ -27,7 +27,7 @@ export default function SupportPage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <button onClick={() => window.location.href = "/"} className="flex items-center gap-2.5">
             <XSymbol className="h-8 w-8" />
-            <span className="text-lg font-semibold">XPayments</span>
+            <span className="text-lg font-semibold">XPay Expert</span>
           </button>
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={() => window.location.href = "/"}>
@@ -245,7 +245,7 @@ export default function SupportPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2.5">
             <XSymbol className="h-6 w-6" />
-            <span className="text-sm font-medium">© 2026 XPayments, Inc.</span>
+            <span className="text-sm font-medium">© 2026 XPay Expert</span>
           </div>
           <div className="flex items-center gap-4 text-xs text-muted-foreground">
             <button onClick={() => window.location.href = "/"} className="hover:text-foreground">Home</button>

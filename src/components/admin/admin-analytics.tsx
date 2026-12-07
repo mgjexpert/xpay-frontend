@@ -64,7 +64,7 @@ export default function AdminAnalyticsPage() {
   }, [analytics]);
 
   const gatewayComparison = React.useMemo(() => ([
-    { name: "xpayments", volume: 8420, approval: 97.8 },
+    { name: "XPay Expert", volume: 8420, approval: 97.8 },
     { name: "stripe", volume: 5180, approval: 96.4 },
     { name: "adyen", volume: 3940, approval: 95.9 },
     { name: "pix", volume: 2240, approval: 99.2 },

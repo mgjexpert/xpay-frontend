@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE = "https://xpayments.digital";
+const SITE = "https://xpay.expert";
 
 export default function robots(): MetadataRoute.Robots {
   return {

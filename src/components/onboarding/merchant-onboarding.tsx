@@ -35,7 +35,7 @@ const plans = [
       "Estruturação de UK LTD dedicada",
       "Apoio à abertura de conta bancária para payout",
       "Domínio próprio para a operação",
-      "VPS dedicada e API XPayments exclusiva",
+      "VPS dedicada e API XPay Expert exclusiva",
       "Número de telemóvel UK para a estrutura",
       "Configuração inicial da Store de Produção",
     ],
@@ -67,7 +67,7 @@ const plans = [
       "Estruturação de LLC dedicada",
       "Apoio à configuração bancária/payout da entidade",
       "Domínio próprio para a operação",
-      "VPS dedicada e API XPayments exclusiva",
+      "VPS dedicada e API XPay Expert exclusiva",
       "Configuração técnica da Store USD",
       "Preparação operacional para processamento e reporting",
     ],
@@ -93,8 +93,8 @@ const plans = [
 function openWhatsApp(plan?: string) {
   const text = encodeURIComponent(
     plan
-      ? `Olá. Pretendo validar a contratação do serviço XPayments: ${plan}.`
-      : "Olá. Pretendo falar sobre a ativação de uma estrutura dedicada XPayments."
+      ? `Olá. Pretendo validar a contratação do serviço XPay Expert: ${plan}.`
+      : "Olá. Pretendo falar sobre a ativação de uma estrutura dedicada XPay Expert."
   );
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
 }
@@ -175,7 +175,7 @@ export default function MerchantOnboarding() {
           <div className="flex items-center gap-3">
             <XSymbol className="h-10 w-10" />
             <div>
-              <p className="text-sm font-semibold">XPayments</p>
+              <p className="text-sm font-semibold">XPay Expert</p>
               <p className="text-xs text-muted-foreground">Merchant Onboarding</p>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function MerchantOnboarding() {
           {[
             { icon: KeyRound, n: "01", title: "Obtenha a API Key", text: "Abra API Keys, revele a chave xp_test_ apenas quando precisar e mantenha-a exclusivamente no backend." },
             { icon: Code2, n: "02", title: "Integre e teste", text: "Use /payments/charge para S2S ou crie CheckoutSessions para Redirect, Hosted e Embedded/SDK." },
-            { icon: ShieldCheck, n: "03", title: "Passe para Produção", text: "Depois da certificação Sandbox, valide KYC, estrutura dedicada e condições da Store Live com a equipa XPayments." },
+            { icon: ShieldCheck, n: "03", title: "Passe para Produção", text: "Depois da certificação Sandbox, valide KYC, estrutura dedicada e condições da Store Live com a equipa XPay Expert." },
           ].map((step) => (
             <Card key={step.n} className="border-border/60 bg-card/60 p-5">
               <div className="flex items-center justify-between">
@@ -298,7 +298,7 @@ export default function MerchantOnboarding() {
             <div className="text-sm leading-6 text-muted-foreground">
               <p className="font-semibold text-foreground">Elegibilidade e aprovação</p>
               <p className="mt-1">
-                Constituição societária, cessão/transferência societária, conta bancária, cartões, adquirência, payout e outros serviços de terceiros estão sujeitos a KYC/KYB, identificação do beneficiário efetivo, análise de atividade, regras locais e aprovação independente de cada instituição. A XPayments não apresenta estes elementos como aprovação garantida nem como meio de contornar políticas de providers.
+                Constituição societária, cessão/transferência societária, conta bancária, cartões, adquirência, payout e outros serviços de terceiros estão sujeitos a KYC/KYB, identificação do beneficiário efetivo, análise de atividade, regras locais e aprovação independente de cada instituição. A XPay Expert não apresenta estes elementos como aprovação garantida nem como meio de contornar políticas de providers.
               </p>
             </div>
           </div>
@@ -307,7 +307,7 @@ export default function MerchantOnboarding() {
         <footer className="mt-8 flex flex-col gap-4 border-t border-border/60 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-xs text-muted-foreground">Ativação e validação comercial · WhatsApp +351 925 386 409</div>
           <Button variant="outline" onClick={() => openWhatsApp()}>
-            <MessageCircle className="mr-2 h-4 w-4" /> Falar com a equipa XPayments
+            <MessageCircle className="mr-2 h-4 w-4" /> Falar com a equipa XPay Expert
           </Button>
         </footer>
       </div>

@@ -11,7 +11,7 @@ export type RevealedWebhookSecret = {
 };
 
 /**
- * Fetches the XPayments -> Merchant signing secret on demand.
+ * Fetches the XPay Expert -> Merchant signing secret on demand.
  *
  * The webhook list intentionally never contains the full secret. The backend
  * verifies merchant ownership, marks this response no-store and audits the

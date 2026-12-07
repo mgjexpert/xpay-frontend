@@ -281,7 +281,7 @@ export function MethodsSection() {
   "method": "bancontact",
   "action": {
     "type": "redirect",
-    "url": "https://redirect.xpayments.digital/pay/bc_abc123"
+    "url": "https://redirect.xpay.expert/pay/bc_abc123"
   }
 }`}
         />
@@ -388,7 +388,7 @@ export function MethodsSection() {
   "method": "revolut_pay",
   "action": {
     "type": "redirect",
-    "url": "https://redirect.xpayments.digital/pay/rv_xyz789"
+    "url": "https://redirect.xpay.expert/pay/rv_xyz789"
   }
 }`}
         />
@@ -424,7 +424,7 @@ export function MethodsSection() {
   "method": "amazon_pay",
   "action": {
     "type": "redirect",
-    "url": "https://redirect.xpayments.digital/pay/am_abc456"
+    "url": "https://redirect.xpay.expert/pay/am_abc456"
   }
 }`}
         />
@@ -460,7 +460,7 @@ export function MethodsSection() {
   "method": "satispay",
   "action": {
     "type": "redirect",
-    "url": "https://redirect.xpayments.digital/pay/sp_def012"
+    "url": "https://redirect.xpay.expert/pay/sp_def012"
   }
 }`}
         />

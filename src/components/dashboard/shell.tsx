@@ -26,31 +26,19 @@ import {
 } from "@/components/ui/command";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
-import { XSymbol } from "@/components/shared/x-symbol";
+import { XPayLogo } from "@/components/brand/XPayLogo";
 import { XpIAChat } from "@/components/shared/xpia-chat";
 import { toast } from "sonner";
 import { APP_NAME } from "@/config";
 
 function Logo({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <XSymbol className="h-8 w-8" />
-      {!compact && (
-        <div className="flex flex-col leading-none">
-          <span className="text-sm font-semibold tracking-tight text-foreground">
-            {APP_NAME}
-          </span>
-          <span className="text-[10px] text-muted-foreground">Payments OS</span>
-        </div>
-      )}
-    </div>
-  );
+  return <XPayLogo variant={compact ? "icon" : "full"} size="sm" />;
 }
 
 function WorkspaceSwitcher({ compact }: { compact?: boolean }) {
   const user = useAuth((s) => s.user);
   const t = useT();
-  const [workspace] = React.useState(user?.company ?? "XPayments");
+  const [workspace] = React.useState(user?.company ?? "XPay Expert");
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -145,21 +133,56 @@ function SidebarBody({
   active,
   onSelect,
   collapsed,
+  mode,
 }: {
   sections: NavSection[];
   active: string;
   onSelect: (id: string) => void;
   collapsed?: boolean;
+  mode: "merchant" | "admin";
 }) {
   const user = useAuth((s) => s.user);
+  const setAppView = useUi((s) => s.setAppView);
   const t = useT();
+  const isAdminUser =
+    user?.role?.toLowerCase() === "admin" ||
+    user?.email?.toLowerCase() === "admin@xpay.expert";
   return (
     <div className="flex h-full flex-col">
-      <div className={cn("flex h-14 items-center border-b border-border/60 px-4", collapsed && "justify-center px-2")}>
+      <div className={cn("flex h-14 items-center border-b border-border/70 px-4", collapsed && "justify-center px-2")}>
         {collapsed ? <Logo compact /> : <Logo />}
       </div>
-      <div className={cn("px-3 pt-3", collapsed && "px-2")}>
+      <div className={cn("px-3 pt-3 space-y-2", collapsed && "px-2")}>
         <WorkspaceSwitcher compact={collapsed} />
+        {isAdminUser && !collapsed && (
+          <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted/60 p-0.5 text-[11px] font-medium">
+            <button
+              type="button"
+              onClick={() => setAppView("admin")}
+              className={cn(
+                "flex items-center justify-center gap-1 rounded-md py-1.5 transition",
+                mode === "admin"
+                  ? "bg-card text-emerald-700 shadow-xs dark:text-lime-400"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <ShieldCheck className="h-3 w-3" />
+              Admin
+            </button>
+            <button
+              type="button"
+              onClick={() => setAppView("merchant")}
+              className={cn(
+                "flex items-center justify-center gap-1 rounded-md py-1.5 transition",
+                mode === "merchant"
+                  ? "bg-card text-emerald-700 shadow-xs dark:text-lime-400"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Merchant
+            </button>
+          </div>
+        )}
       </div>
       <div className="scrollbar-thin flex-1 overflow-y-auto">
         {collapsed ? (
@@ -422,6 +445,7 @@ export function DashboardShell({
           active={active}
           onSelect={select}
           collapsed={sidebarCollapsed}
+          mode={mode}
         />
       </aside>
 
@@ -429,7 +453,7 @@ export function DashboardShell({
       <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
         <SheetContent side="left" className="w-72 border-border/60 bg-sidebar p-0">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
-          <SidebarBody sections={sections} active={active} onSelect={select} />
+          <SidebarBody sections={sections} active={active} onSelect={select} mode={mode} />
         </SheetContent>
       </Sheet>
 
