@@ -22,6 +22,7 @@ export interface User {
   merchantId?: string;
   tier?: string;
   twoFactorEnabled?: boolean;
+  mustChangePassword?: boolean;
 }
 
 export interface AuthSession {
@@ -58,6 +59,7 @@ export interface AuthEnvelope {
       name: string;
       email: string;
       role?: string;
+      mustChangePassword?: boolean;
     };
   };
   error?: {

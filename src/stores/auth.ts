@@ -30,6 +30,7 @@ interface AuthState {
   hydrate: () => void;
   retrySession: () => void;
   hasRole: (...roles: UserRole[]) => boolean;
+  clearMustChangePassword: () => void;
 }
 
 let _memToken: string | null = null;
@@ -164,6 +165,14 @@ export const useAuth = create<AuthState>()(
         hasRole: (...roles) => {
           const u = get().user;
           return !!u && roles.includes(u.role);
+        },
+
+        clearMustChangePassword: () => {
+          const u = get().user;
+          if (!u) return;
+          const updated: User = { ...u, mustChangePassword: false };
+          _memUser = updated;
+          set({ user: updated });
         },
       };
     },

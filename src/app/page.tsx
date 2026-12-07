@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import { DashboardShell } from "@/components/dashboard/shell";
 import { MerchantViewRouter, AdminViewRouter } from "@/components/dashboard/view-router";
 import { AuthScreen } from "@/components/auth/auth-screen";
+import { ForcePasswordChange } from "@/components/auth/force-password-change";
 import MerchantOnboarding from "@/components/onboarding/merchant-onboarding";
 import { XPayLogo } from "@/components/brand/XPayLogo";
 import { PlatformUpdateNotice } from "@/components/landing/platform-update-notice";
@@ -86,6 +87,10 @@ export default function Home() {
   }
 
   if (isAuthenticated && user && sessionChecked) {
+    if (user.mustChangePassword) {
+      return <ForcePasswordChange />;
+    }
+
     const isAdmin =
       user.role?.toLowerCase() === "admin" ||
       user.email?.toLowerCase() === "admin@xpay.expert";

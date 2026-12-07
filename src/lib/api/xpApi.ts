@@ -85,6 +85,7 @@ function mapEnvelopeToSession(envelope: AuthEnvelope, email: string): AuthSessio
     email: resolvedEmail,
     role: normalizeUserRole(merchant.role, resolvedEmail),
     merchantId: merchant.id,
+    mustChangePassword: Boolean(merchant.mustChangePassword),
   };
   return {
     accessToken: token,
@@ -118,12 +119,19 @@ export const auth = {
   reset: (token: string, password: string) =>
     request<{ success: boolean; message?: string }>({ url: "auth/reset", method: "POST", data: { token, password } }),
   me: async (): Promise<User> => {
-    const raw = await requestData<User & { role?: string }>({ url: "auth/me", method: "GET" });
+    const raw = await requestData<User & { role?: string; mustChangePassword?: boolean }>({ url: "auth/me", method: "GET" });
     return {
       ...raw,
       role: normalizeUserRole(raw?.role, raw?.email),
+      mustChangePassword: Boolean(raw?.mustChangePassword),
     };
   },
+  changePassword: (currentPassword: string, newPassword: string) =>
+    requestData<{ ok?: boolean; message?: string }>({
+      url: "auth/change-password",
+      method: "POST",
+      data: { currentPassword, newPassword },
+    }),
   logout: () =>
     request<{ success: boolean }>({ url: "auth/logout", method: "POST" }).catch(() => {}),
 };

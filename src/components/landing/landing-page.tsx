@@ -1,1388 +1,797 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useUi } from "@/stores/ui";
+import { motion, AnimatePresence } from "motion/react";
+import { useTheme } from "next-themes";
 import {
-  cn,
-  formatCurrency,
-  formatNumber,
-  formatPercent,
-} from "@/lib/utils";
-import { APP_NAME, PAYMENT_METHODS } from "@/config";
-import { PAYMENT_LOGOS } from "@/components/shared/payment-logos";
-import { XPayLogo } from "@/components/brand/XPayLogo";
-import { sdkSnippets } from "@/lib/sdk-snippets";
-import {
-  AnimatedCounter,
-  GlowCard,
-  GradientBorder,
-} from "@/components/shared";
-import { toast } from "sonner";
-import {
-  Menu,
-  X,
   ArrowRight,
-  Copy,
-  ShieldCheck,
-  Globe2,
-  Wallet,
-  Landmark,
-  ShieldAlert,
-  ShoppingBag,
-  Code2,
-  Lock,
-  Gauge,
-  Webhook,
-  Sparkles,
-  Github,
-  Linkedin,
-  Twitter,
-  Terminal,
-  Activity,
   ArrowUpRight,
-  CreditCard,
-  RefreshCw,
-  LineChart,
-  ChevronRight,
-  Quote,
-  Rocket,
-  Plug,
+  Check,
+  Copy,
+  Menu,
+  Moon,
+  Sun,
+  X,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  Webhook,
+  Layers,
+  Database,
+  CheckCircle2,
+  Clock,
 } from "lucide-react";
-import { useT } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { useUi } from "@/stores/ui";
+import { XPayLogo } from "@/components/brand/XPayLogo";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { sdkSnippets } from "@/lib/sdk-snippets";
+import { CONTACTS } from "@/config/contacts";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
-// ----------------------------------------------------------------------------
-// Helpers
-// ----------------------------------------------------------------------------
+const EASE_ARCH: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const NAV_LINKS = ["nav.product", "nav.pricing", "nav.developers", "nav.enterprise", "nav.docs"];
+const NAV_ITEMS = [
+  { label: "Arquitetura", href: "#architecture" },
+  { label: "Métodos", href: "#methods" },
+  { label: "Developers", href: "#developers" },
+  { label: "Segurança", href: "#security" },
+  { label: "Docs", href: "/doc" },
+  { label: "Suporte", href: "/support" },
+] as const;
 
-const LANGS: { id: keyof typeof sdkSnippets; label: string }[] = [
+const ORCHESTRATION_STAGES = [
+  {
+    step: "01",
+    id: "checkout",
+    title: "Checkout Session",
+    subtitle: "POST /api/v1/checkout/sessions",
+    badge: "201 Created",
+    icon: Terminal,
+    description:
+      "Sua aplicação cria uma sessão autenticada com moeda, valor e storeCode. O XPAY retorna a URL hospedada em checkout.xpay.expert.",
+    payload: `{
+  "success": true,
+  "data": {
+    "sessionId": "cs_live_9f4a2e81c0b3",
+    "checkoutUrl": "https://checkout.xpay.expert/pay/cs_live_9f4a2e81c0b3",
+    "amount": 49.90,
+    "currency": "EUR",
+    "status": "pending"
+  }
+}`,
+  },
+  {
+    step: "02",
+    id: "orchestrator",
+    title: "XPAY Orchestrator",
+    subtitle: "Routing & Idempotency Engine",
+    badge: "Isolated Store",
+    icon: Layers,
+    description:
+      "Validação multi-tenant por Merchant e Store, deduplicação por chave de idempotência e seleção automática dos métodos autorizados.",
+    payload: `{
+  "storeCode": "main",
+  "idempotencyKey": "idem_2026_09482",
+  "allowedMethods": ["card", "mb_way", "multibanco", "bizum"],
+  "riskCheck": "passed",
+  "vaultProvider": "stripe_live"
+}`,
+  },
+  {
+    step: "03",
+    id: "provider",
+    title: "Provider Execution",
+    subtitle: "Stripe Live · Encrypted Vault",
+    badge: "TLS 1.3",
+    icon: ShieldCheck,
+    description:
+      "Credenciais descriptografadas apenas em memória (AES-256-GCM) para criar e confirmar o PaymentIntent sem jamais expor chaves secretas.",
+    payload: `{
+  "provider": "stripe",
+  "mode": "live",
+  "paymentMethod": "mb_way",
+  "currency": "EUR",
+  "providerStatus": "succeeded"
+}`,
+  },
+  {
+    step: "04",
+    id: "webhook",
+    title: "HMAC Webhook",
+    subtitle: "Signed Event Delivery",
+    badge: "HMAC-SHA256",
+    icon: Webhook,
+    description:
+      "Confirmação criptograficamente assinada entregue ao endpoint da sua loja com rastreamento de tentativas e verificação de assinatura.",
+    payload: `{
+  "event": "payment.succeeded",
+  "signature": "t=1765084200,v1=8c4f9b...",
+  "transactionId": "tx_01J9X7K2M4",
+  "amount": 49.90,
+  "currency": "EUR"
+}`,
+  },
+  {
+    step: "05",
+    id: "ledger",
+    title: "Multi-Currency Ledger",
+    subtitle: "Wallet & Settlement Entry",
+    badge: "Immutable",
+    icon: Database,
+    description:
+      "Lançamento atômico na wallet da moeda correspondente com separação clara entre saldo disponível, pendente e reserva.",
+    payload: `{
+  "walletCurrency": "EUR",
+  "entryType": "CREDIT",
+  "grossAmount": 49.90,
+  "status": "settled",
+  "reconciled": true
+}`,
+  },
+] as const;
+
+const PAYMENT_RAILS = [
+  {
+    name: "Cartões (Visa, Mastercard, Amex)",
+    region: "Global",
+    currencies: "EUR · USD · GBP · BRL",
+    status: "active" as const,
+    logo: "/payment-logos/visa.svg",
+    secondaryLogo: "/payment-logos/mastercard.svg",
+  },
+  {
+    name: "MB WAY",
+    region: "Portugal",
+    currencies: "EUR",
+    status: "active" as const,
+    logo: "/brands/mbway.svg",
+    darkLogo: "/brands/mbway-dark.svg",
+  },
+  {
+    name: "Multibanco",
+    region: "Portugal",
+    currencies: "EUR",
+    status: "active" as const,
+    logo: "/payment-logos/multibanco.svg",
+  },
+  {
+    name: "Bizum",
+    region: "Espanha",
+    currencies: "EUR",
+    status: "active" as const,
+    logo: "/brands/bizum.svg",
+  },
+  {
+    name: "Apple Pay & Google Pay",
+    region: "Global",
+    currencies: "EUR · USD · GBP",
+    status: "active" as const,
+    logo: "/payment-logos/apple-pay.svg",
+    secondaryLogo: "/payment-logos/google-pay.svg",
+  },
+  {
+    name: "PIX",
+    region: "Brasil",
+    currencies: "BRL",
+    status: "active" as const,
+    logo: "/payment-logos/pix.svg",
+  },
+  {
+    name: "SEPA Direct Debit",
+    region: "Zona Euro",
+    currencies: "EUR",
+    status: "upcoming" as const,
+    logo: "/payment-logos/sepa.svg",
+  },
+];
+
+const SECURITY_CONTROLS = [
+  {
+    code: "SEC-01",
+    title: "Cofre Criptografado AES-256-GCM",
+    detail:
+      "Chaves de provedores (Stripe e integrações de loja) são armazenadas criptografadas em repouso e jamais retornadas em texto plano pela API.",
+  },
+  {
+    code: "SEC-02",
+    title: "Isolamento Multi-Tenant por Merchant & Store",
+    detail:
+      "Cada loja opera com escopo isolado de transações, wallets, webhooks e regras de roteamento. Contas merchant recebem HTTP 403 em rotas administrativas.",
+  },
+  {
+    code: "SEC-03",
+    title: "Assinatura Criptográfica HMAC-SHA256",
+    detail:
+      "Webhooks de entrada e saída validam assinaturas criptográficas com comparação em tempo constante para prevenir spoofing e replay.",
+  },
+  {
+    code: "SEC-04",
+    title: "Controle de Acesso, Rate Limiting & Rotação",
+    detail:
+      "Autenticação JWT com perfis ADMIN/MERCHANT, proteção contra força bruta (HTTP 429) e troca obrigatória de senha no primeiro acesso.",
+  },
+] as const;
+
+const CODE_LANGS: { id: keyof typeof sdkSnippets; label: string }[] = [
   { id: "curl", label: "cURL" },
-  { id: "node", label: "Node" },
+  { id: "node", label: "Node.js" },
   { id: "python", label: "Python" },
   { id: "php", label: "PHP" },
   { id: "go", label: "Go" },
 ];
 
-const RESPONSE_JSON = `{
-  "id": "pay_2k9Lm3QxA1b7",
-  "object": "payment",
-  "status": "succeeded",
-  "amount": 4200,
-  "currency": "EUR",
-  "method": "pix",
-  "customer": "cus_001",
-  "description": "Pro Plan — Annual",
-  "created": "2025-01-14T09:32:11Z",
-  "risk": { "score": 4, "level": "low" }
-}`;
+export default function LandingPage() {
+  const setAppView = useUi((s) => s.setAppView);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [activeStageIdx, setActiveStageIdx] = React.useState(0);
+  const [activeLang, setActiveLang] = React.useState<keyof typeof sdkSnippets>("curl");
+  const [copied, setCopied] = React.useState(false);
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-  y = 18,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-  y?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+  React.useEffect(() => setMounted(true), []);
 
-function useCopy() {
-  return React.useCallback((text: string, label = "Copied") => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(
-        () => toast.success(label),
-        () => toast.error("Copy failed")
-      );
-    } else {
-      toast.error("Clipboard unavailable");
-    }
-  }, []);
-}
+  const activeStage = ORCHESTRATION_STAGES[activeStageIdx];
+  const currentSnippet = sdkSnippets[activeLang] || sdkSnippets.curl;
 
-// ----------------------------------------------------------------------------
-// Brand logo
-// ----------------------------------------------------------------------------
-
-function BrandLogo({ className }: { className?: string }) {
-  return <XPayLogo variant="full" size="sm" className={className} />;
-}
-
-// ----------------------------------------------------------------------------
-// Navigation
-// ----------------------------------------------------------------------------
-
-function NavBar() {
-  const { setAppView } = useUi();
-  const t = useT();
-  const [open, setOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const handleCopySnippet = () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    navigator.clipboard.writeText(currentSnippet).then(
+      () => {
+        setCopied(true);
+        toast.success("Código copiado");
+        window.setTimeout(() => setCopied(false), 1800);
+      },
+      () => toast.error("Não foi possível copiar")
+    );
+  };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "border-b border-border/60 bg-background/70 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <BrandLogo />
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l}
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {t(l)}
-            </a>
-          ))}
-          <a
-            href="/support"
-            className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Support
+    <div className="min-h-screen bg-background text-foreground selection:bg-emerald-500/20">
+      {/* Top Architectural Navigation */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a href="#top" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md">
+            <XPayLogo variant="full" size="sm" />
           </a>
-        </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <LanguageSwitcher variant="full" />
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setAppView("login")}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            {t("common.signin")}
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => setAppView("login")}
-            className="glow-blue-sm"
-          >
-            {t("common.signup")}
-            <ArrowRight className="size-3.5" />
-          </Button>
-        </div>
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-        <button
-          aria-label={t("nav.toggleMenu")}
-          className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-b border-border/60 bg-background/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex flex-col gap-1 px-5 py-4">
-              {NAV_LINKS.map((l) => (
-                <a
-                  key={l}
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setOpen(false);
-                  }}
-                  className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-                >
-                  {t(l)}
-                </a>
-              ))}
-              <Separator className="my-2" />
-              <LanguageSwitcher variant="full" className="w-full justify-start" />
+          <div className="hidden items-center gap-2 md:flex">
+            <LanguageSwitcher />
+            {mounted && (
               <Button
                 variant="ghost"
-                onClick={() => setAppView("login")}
-                className="justify-start"
+                size="icon"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label="Alternar tema"
+                className="h-9 w-9"
               >
-                {t("common.signin")}
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </Button>
-              <Button onClick={() => setAppView("login")} className="justify-center">
-                {t("common.signup")}
-                <ArrowRight className="size-4" />
+            )}
+            <Button variant="ghost" size="sm" onClick={() => setAppView("login")}>
+              Entrar
+            </Button>
+            <Button size="sm" onClick={() => setAppView("login")} className="gap-1.5">
+              Acessar Console
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+
+          <div className="flex items-center gap-1 md:hidden">
+            {mounted && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label="Alternar tema"
+              >
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Animated World Map (SVG dotted continents + flowing payment lines)
-// ----------------------------------------------------------------------------
-
-type Hub = { id: string; x: number; y: number; label: string };
-
-const HUBS: Hub[] = [
-  { id: "ny", x: 175, y: 150, label: "New York" },
-  { id: "sp", x: 245, y: 285, label: "São Paulo" },
-  { id: "li", x: 392, y: 138, label: "Lisbon" },
-  { id: "lo", x: 418, y: 112, label: "London" },
-  { id: "be", x: 438, y: 100, label: "Berlin" },
-  { id: "du", x: 525, y: 180, label: "Dubai" },
-  { id: "sg", x: 615, y: 232, label: "Singapore" },
-  { id: "tk", x: 685, y: 148, label: "Tokyo" },
-  { id: "sy", x: 700, y: 300, label: "Sydney" },
-];
-
-const LINES: [string, string][] = [
-  ["ny", "lo"],
-  ["ny", "sp"],
-  ["sp", "li"],
-  ["lo", "du"],
-  ["du", "sg"],
-  ["sg", "sy"],
-  ["lo", "tk"],
-  ["tk", "sg"],
-  ["li", "be"],
-  ["ny", "sg"],
-];
-
-const CONTINENTS = [
-  { cx: 150, cy: 135, rx: 78, ry: 58 }, // North America
-  { cx: 228, cy: 275, rx: 46, ry: 52 }, // South America
-  { cx: 420, cy: 110, rx: 50, ry: 32 }, // Europe
-  { cx: 432, cy: 215, rx: 52, ry: 64 }, // Africa
-  { cx: 565, cy: 155, rx: 95, ry: 56 }, // Asia
-  { cx: 662, cy: 295, rx: 42, ry: 26 }, // Oceania
-];
-
-function quadPath(a: Hub, b: Hub) {
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  // perpendicular lift for an arc
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const lift = Math.min(70, len * 0.32);
-  const cx = mx + (-dy / len) * lift;
-  const cy = my + (dx / len) * lift - 12;
-  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
-}
-
-function WorldMap() {
-  const dots = React.useMemo(() => {
-    const out: { x: number; y: number; strong: boolean }[] = [];
-    const step = 16;
-    for (let x = 12; x < 800; x += step) {
-      for (let y = 12; y < 380; y += step) {
-        let strong = false;
-        for (const c of CONTINENTS) {
-          const u = (x - c.cx) / c.rx;
-          const v = (y - c.cy) / c.ry;
-          if (u * u + v * v <= 1) {
-            strong = true;
-            break;
-          }
-        }
-        if (strong) out.push({ x, y, strong: true });
-      }
-    }
-    return out;
-  }, []);
-
-  return (
-    <svg
-      viewBox="0 0 800 380"
-      className="h-full w-full"
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden
-    >
-      <defs>
-        <radialGradient id="mapGlow" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="oklch(0.62 0.21 258)" stopOpacity="0.35" />
-          <stop offset="60%" stopColor="oklch(0.62 0.21 258)" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="transparent" />
-        </radialGradient>
-        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="oklch(0.62 0.21 258)" stopOpacity="0" />
-          <stop offset="50%" stopColor="oklch(0.68 0.19 258)" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="oklch(0.62 0.21 258)" stopOpacity="0" />
-        </linearGradient>
-        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.4" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* background glow */}
-      <rect x="0" y="0" width="800" height="380" fill="url(#mapGlow)" />
-
-      {/* dotted continents */}
-      <g>
-        {dots.map((d, i) => (
-          <circle
-            key={i}
-            cx={d.x}
-            cy={d.y}
-            r={1.25}
-            fill="oklch(0.78 0.10 258)"
-            opacity={0.55}
-          />
-        ))}
-      </g>
-
-      {/* payment lines: static base + animated flowing dashes */}
-      <g>
-        {LINES.map(([from, to], i) => {
-          const a = HUBS.find((h) => h.id === from)!;
-          const b = HUBS.find((h) => h.id === to)!;
-          const d = quadPath(a, b);
-          return (
-            <g key={i}>
-              <path d={d} fill="none" stroke="oklch(0.62 0.21 258)" strokeWidth={1} opacity={0.18} />
-              <path
-                d={d}
-                fill="none"
-                stroke="url(#lineGrad)"
-                strokeWidth={1.6}
-                className="animate-dash"
-                filter="url(#softGlow)"
-              />
-            </g>
-          );
-        })}
-      </g>
-
-      {/* hubs */}
-      <g>
-        {HUBS.map((h) => (
-          <g key={h.id}>
-            <circle cx={h.x} cy={h.y} r={6} fill="oklch(0.62 0.21 258)" opacity={0.18} />
-            <circle cx={h.x} cy={h.y} r={3} fill="oklch(0.78 0.16 258)" filter="url(#softGlow)">
-              <animate
-                attributeName="opacity"
-                values="1;0.4;1"
-                dur="2.4s"
-                repeatCount="indefinite"
-              />
-            </circle>
-            <circle cx={h.x} cy={h.y} r={1.4} fill="#fff" />
-          </g>
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-// Floating currency badges around the map
-function CurrencyFloats() {
-  const items = [
-    { sym: "$", x: "20%", y: "32%", delay: 0 },
-    { sym: "€", x: "50%", y: "18%", delay: 0.6 },
-    { sym: "R$", x: "30%", y: "70%", delay: 1.2 },
-    { sym: "₿", x: "76%", y: "60%", delay: 1.8 },
-  ];
-  return (
-    <>
-      {items.map((it, i) => (
-        <motion.div
-          key={i}
-          className="pointer-events-none absolute grid size-9 place-items-center rounded-full border border-primary/40 bg-background/70 text-sm font-semibold text-primary backdrop-blur-md"
-          style={{ left: it.x, top: it.y }}
-          animate={{ y: [0, -10, 0], opacity: [0.7, 1, 0.7] }}
-          transition={{
-            duration: 4.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: it.delay,
-          }}
-        >
-          {it.sym}
-        </motion.div>
-      ))}
-    </>
-  );
-}
-
-// Live "payment received" toast overlay cycling messages
-const LIVE_PAYMENTS = [
-  { amount: 4200, currency: "EUR", method: "Pix", from: "Lisbon, PT" },
-  { amount: 1299, currency: "USD", method: "Visa", from: "New York, US" },
-  { amount: 8900, currency: "BRL", method: "Pix", from: "São Paulo, BR" },
-  { amount: 159, currency: "GBP", method: "Apple Pay", from: "London, UK" },
-  { amount: 0.012, currency: "BTC", method: "Crypto", from: "Singapore, SG" },
-];
-
-function LivePaymentToast() {
-  const t = useT();
-  const [idx, setIdx] = React.useState(0);
-  React.useEffect(() => {
-    const timer = setInterval(() => setIdx((i) => (i + 1) % LIVE_PAYMENTS.length), 2600);
-    return () => clearInterval(timer);
-  }, []);
-  const p = LIVE_PAYMENTS[idx];
-  return (
-    <motion.div
-      key={idx}
-      initial={{ opacity: 0, y: 8, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="absolute left-4 top-4 z-20 flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-3.5 py-2.5 backdrop-blur-xl"
-    >
-      <span className="relative flex size-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-        <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
-      </span>
-      <div className="flex flex-col">
-        <span className="text-[11px] text-muted-foreground">{t("hero.paymentReceived")}</span>
-        <span className="text-sm font-semibold text-foreground">
-          {formatCurrency(p.amount, p.currency)}{" "}
-          <span className="text-muted-foreground">· {p.method}</span>
-        </span>
-      </div>
-      <Separator orientation="vertical" className="h-8" />
-      <span className="text-[11px] text-muted-foreground">{p.from}</span>
-    </motion.div>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Code block (terminal style) with language tabs + copy
-// ----------------------------------------------------------------------------
-
-function CodeBlock({
-  autoCycle = false,
-  cycleInterval = 3500,
-}: {
-  autoCycle?: boolean;
-  cycleInterval?: number;
-}) {
-  const [lang, setLang] = React.useState<keyof typeof sdkSnippets>("node");
-  const copy = useCopy();
-
-  React.useEffect(() => {
-    if (!autoCycle) return;
-    const t = setInterval(() => {
-      setLang((cur) => {
-        const i = LANGS.findIndex((l) => l.id === cur);
-        return LANGS[(i + 1) % LANGS.length].id;
-      });
-    }, cycleInterval);
-    return () => clearInterval(t);
-  }, [autoCycle, cycleInterval]);
-
-  const code = sdkSnippets[lang];
-
-  return (
-    <div className="overflow-hidden rounded-xl border border-border/60 bg-[oklch(0.13_0.012_255)] shadow-2xl">
-      {/* window chrome */}
-      <div className="flex items-center gap-2 border-b border-border/50 px-4 py-3">
-        <div className="flex gap-1.5">
-          <span className="size-3 rounded-full bg-rose-500/80" />
-          <span className="size-3 rounded-full bg-amber-400/80" />
-          <span className="size-3 rounded-full bg-emerald-500/80" />
-        </div>
-        <span className="ml-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Terminal className="size-3.5" />
-          create-payment.{lang === "curl" ? "sh" : lang}
-        </span>
-        <div className="ml-auto">
-          <Tabs value={lang} onValueChange={(v) => setLang(v as typeof lang)}>
-            <TabsList className="h-8 bg-muted/40 p-0.5">
-              {LANGS.map((l) => (
-                <TabsTrigger
-                  key={l.id}
-                  value={l.id}
-                  className="h-7 px-2.5 text-xs data-[state=active]:bg-primary/20 data-[state=active]:text-primary"
-                >
-                  {l.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
-      </div>
-
-      {/* code */}
-      <div className="relative">
-        <pre className="scrollbar-thin max-h-[320px] overflow-auto px-5 py-4 font-mono text-[12.5px] leading-relaxed text-foreground/90">
-          <AnimatePresence mode="wait">
-            <motion.code
-              key={lang}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.2 }}
-              className="block whitespace-pre"
-            >
-              {code}
-            </motion.code>
-          </AnimatePresence>
-        </pre>
-        <button
-          onClick={() => copy(code, "Copied to clipboard")}
-          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
-        >
-          <Copy className="size-3.5" />
-          Copy
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Hero
-// ----------------------------------------------------------------------------
-
-function Hero() {
-  const { setAppView } = useUi();
-  const t = useT();
-  return (
-    <section className="relative overflow-hidden">
-      {/* ambient backgrounds */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-blue" />
-      <div className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-50" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 size-[680px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
-
-      {/* floating particles */}
-      <div className="pointer-events-none absolute inset-0">
-        {[
-          { l: "12%", t: "30%", s: 6 },
-          { l: "82%", t: "22%", s: 4 },
-          { l: "68%", t: "70%", s: 5 },
-          { l: "28%", t: "72%", s: 4 },
-          { l: "45%", t: "16%", s: 3 },
-        ].map((p, i) => (
-          <span
-            key={i}
-            className="absolute rounded-full bg-primary/40 blur-[2px] animate-pulse-glow"
-            style={{ left: p.l, top: p.t, width: p.s, height: p.s }}
-          />
-        ))}
-      </div>
-
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-16 pt-16 sm:px-8 lg:grid-cols-2 lg:gap-8 lg:pb-24 lg:pt-24">
-        {/* Left: copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-center"
-        >
-          <Badge
-            variant="outline"
-            className="mb-5 w-fit gap-1.5 border-primary/30 bg-primary/10 py-1 pl-2 pr-3 text-primary"
-          >
-            <Sparkles className="size-3.5" />
-            <span className="text-xs font-medium">
-              {t("hero.badge")}
-            </span>
-          </Badge>
-
-          <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {t("hero.title")}{" "}
-            <span className="bg-gradient-to-r from-primary via-blue-400 to-cyan-300 bg-clip-text text-transparent text-glow">
-              {t("hero.titleAccent")}
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
-            {t("hero.subtitle")}
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            )}
             <Button
-              size="lg"
-              onClick={() => setAppView("login")}
-              className="glow-blue-sm h-11 px-6 text-sm"
+              variant="ghost"
+              size="icon"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             >
-              {t("hero.cta1")}
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => setAppView("login")}
-              className="h-11 border-border/70 bg-background/40 px-6 text-sm backdrop-blur"
-            >
-              {t("hero.cta2")}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-primary" />
-              {t("hero.trust")}
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Right: animated world map */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          className="relative"
-        >
-          <GradientBorder className="relative h-[360px] overflow-hidden rounded-2xl bg-card/40 backdrop-blur-xl sm:h-[440px]">
-            <div className="absolute inset-0">
-              <WorldMap />
-            </div>
-            <CurrencyFloats />
-            <LivePaymentToast />
-
-            {/* corner caption */}
-            <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              Live payment rail · 47,210 tx/min
-            </div>
-          </GradientBorder>
-
-          {/* code block below hero */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-5"
-          >
-            <p className="mb-2 text-xs font-medium text-muted-foreground">
-              {t("hero.codeTitle")}
-            </p>
-            <CodeBlock autoCycle />
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Trust bar (marquee)
-// ----------------------------------------------------------------------------
-
-const TRUST_LOGOS = [
-  "NIMBUS",
-  "QUANTA",
-  "VERTEX",
-  "HELIX",
-  "ORBITAL",
-  "MERIDIAN",
-];
-
-function TrustBar() {
-  const t = useT();
-  const row = [...TRUST_LOGOS, ...TRUST_LOGOS];
-  return (
-    <section className="border-y border-border/40 bg-background/40 py-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="mb-6 text-center text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-          {t("trust.label")}
-        </p>
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
-          <div className="flex w-max animate-[xp-marquee_28s_linear_infinite] items-center gap-14">
-            {row.map((name, i) => (
-              <span
-                key={i}
-                className="select-none text-xl font-semibold tracking-tight text-muted-foreground/55 transition-colors hover:text-foreground"
-              >
-                {name}
-              </span>
-            ))}
-          </div>
         </div>
-      </div>
-      <style>{`@keyframes xp-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-    </section>
-  );
-}
 
-// ----------------------------------------------------------------------------
-// Section: Stats
-// ----------------------------------------------------------------------------
-
-function StatsBand() {
-  const t = useT();
-  const stats = [
-    {
-      value: 18.9,
-      labelKey: "stats.processed",
-      format: (n: number) => `$${n.toFixed(1)}B`,
-    },
-    {
-      value: 120,
-      labelKey: "stats.currencies",
-      format: (n: number) => `${formatNumber(n)}+`,
-    },
-    {
-      value: 45,
-      labelKey: "stats.countries",
-      format: (n: number) => formatNumber(n),
-    },
-    {
-      value: 99.99,
-      labelKey: "stats.uptime",
-      format: (n: number) => formatPercent(n, 2),
-    },
-  ];
-  return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/40 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal
-              key={s.labelKey}
-              delay={i * 0.08}
-              className="bg-background/60 backdrop-blur-xl"
+        {/* Mobile Nav Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2, ease: EASE_ARCH }}
+              className="overflow-hidden border-t border-border bg-card md:hidden"
             >
-              <div className="flex h-full flex-col items-center justify-center px-4 py-10 text-center">
-                <AnimatedCounter
-                  value={s.value}
-                  format={s.format}
-                  className="bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl"
-                />
-                <p className="mt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground sm:text-sm">
-                  {t(s.labelKey)}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Payment methods
-// ----------------------------------------------------------------------------
-
-function PaymentMethods() {
-  const t = useT();
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary">
-            Coverage
-          </Badge>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("pm.title")}
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            {t("pm.subtitle")}
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PAYMENT_METHODS.map((m, i) => {
-            const Logo = PAYMENT_LOGOS[m.id];
-            return (
-              <Reveal key={m.id} delay={i * 0.04}>
-                <motion.div whileHover={{ y: -4 }} className="h-full">
-                  <GlowCard className="group flex h-full items-center gap-4 p-5 transition-colors hover:border-primary/40">
-                    <div className="flex h-10 w-16 shrink-0 items-center justify-center">
-                      {Logo ? <Logo /> : <span className="text-sm font-medium text-foreground">{m.label}</span>}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-foreground">{m.label}</p>
-                      <p className="mt-0.5 text-sm leading-snug text-muted-foreground">
-                        {t("pm." + m.id.replace("_", ""))}
-                      </p>
-                    </div>
-                  </GlowCard>
-                </motion.div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Developer
-// ----------------------------------------------------------------------------
-
-const DEV_FEATURES = [
-  {
-    icon: Code2,
-    titleKey: "dev.feature1",
-    descKey: "dev.feature1d",
-  },
-  {
-    icon: Webhook,
-    titleKey: "dev.feature2",
-    descKey: "dev.feature2d",
-  },
-  {
-    icon: Plug,
-    titleKey: "dev.feature3",
-    descKey: "dev.feature3d",
-  },
-  {
-    icon: RefreshCw,
-    titleKey: "dev.feature4",
-    descKey: "dev.feature4d",
-  },
-];
-
-function DeveloperSection() {
-  const copy = useCopy();
-  const t = useT();
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        <Reveal className="flex flex-col justify-center">
-          <Badge variant="outline" className="mb-4 w-fit border-primary/30 bg-primary/10 text-primary">
-            For developers
-          </Badge>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("dev.title")}
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            {t("dev.subtitle")}
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {DEV_FEATURES.map((f) => (
-              <div
-                key={f.titleKey}
-                className="rounded-xl border border-border/50 bg-card/40 p-4 backdrop-blur-sm"
-              >
-                <div className="mb-2 grid size-9 place-items-center rounded-lg bg-primary/10 text-primary">
-                  <f.icon className="size-[18px]" />
-                </div>
-                <h3 className="text-sm font-semibold text-foreground">
-                  {t(f.titleKey)}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {t(f.descKey)}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <Button
-              variant="outline"
-              onClick={() => copy(sdkSnippets.node, "Install command copied")}
-              className="border-border/70 bg-background/40"
-            >
-              <Code2 className="size-4" />
-              npm i @XPay Expert/node
-              <Copy className="size-3.5 opacity-60" />
-            </Button>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <Tabs defaultValue="node" className="gap-0">
-            <div className="overflow-hidden rounded-2xl border border-border/60 bg-[oklch(0.12_0.012_255)] backdrop-blur-xl">
-              {/* terminal header */}
-              <div className="flex items-center gap-2 border-b border-border/50 px-4 py-3">
-                <div className="flex gap-1.5">
-                  <span className="size-3 rounded-full bg-rose-500/80" />
-                  <span className="size-3 rounded-full bg-amber-400/80" />
-                  <span className="size-3 rounded-full bg-emerald-500/80" />
-                </div>
-                <span className="ml-2 text-xs text-muted-foreground">
-                  payments.create()
-                </span>
-              </div>
-
-              <TabsList className="m-0 grid w-full grid-cols-5 rounded-none border-b border-border/50 bg-transparent p-0">
-                {LANGS.map((l) => (
-                  <TabsTrigger
-                    key={l.id}
-                    value={l.id}
-                    className="rounded-none border-b-2 border-transparent py-2.5 text-xs data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+              <div className="flex flex-col gap-1 px-4 py-4">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
                   >
-                    {l.label}
-                  </TabsTrigger>
+                    {item.label}
+                  </a>
                 ))}
-              </TabsList>
-
-              {LANGS.map((l) => (
-                <TabsContent key={l.id} value={l.id} className="m-0">
-                  <div className="relative">
-                    <pre className="scrollbar-thin max-h-[280px] overflow-auto px-5 py-4 font-mono text-[12.5px] leading-relaxed text-foreground/90">
-                      <code className="whitespace-pre">{sdkSnippets[l.id]}</code>
-                    </pre>
-                    <button
-                      onClick={() => copy(sdkSnippets[l.id], "Copied to clipboard")}
-                      className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
-                    >
-                      <Copy className="size-3.5" />
-                      Copy
-                    </button>
-                  </div>
-                </TabsContent>
-              ))}
-
-              {/* response */}
-              <div className="border-t border-border/50 bg-background/30">
-                <div className="flex items-center justify-between px-5 py-2.5">
-                  <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <ArrowUpRight className="size-3.5 text-emerald-400" />
-                    200 OK · 142ms
-                  </span>
-                  <span className="text-[11px] text-muted-foreground">{t("dev.response")}</span>
+                <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setAppView("login");
+                    }}
+                  >
+                    Entrar
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setAppView("login");
+                    }}
+                  >
+                    Acessar Console
+                  </Button>
                 </div>
-                <pre className="scrollbar-thin overflow-auto px-5 pb-5 font-mono text-[12px] leading-relaxed text-emerald-300/90">
-                  <code className="whitespace-pre">{RESPONSE_JSON}</code>
-                </pre>
               </div>
-            </div>
-          </Tabs>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
 
-// ----------------------------------------------------------------------------
-// Section: Features grid
-// ----------------------------------------------------------------------------
+      <main id="top">
+        {/* Editorial Hero Section */}
+        <section className="border-b border-border bg-card">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: EASE_ARCH }}
+              className="max-w-3xl"
+            >
+              <div className="inline-flex items-center gap-2 rounded-md border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                XPAY — Modern Financial Infrastructure
+              </div>
 
-const FEATURES = [
-  {
-    icon: Wallet,
-    titleKey: "features.wallets",
-    descKey: "features.walletsD",
-  },
-  {
-    icon: Landmark,
-    titleKey: "features.treasury",
-    descKey: "features.treasuryD",
-  },
-  {
-    icon: ShieldAlert,
-    titleKey: "features.risk",
-    descKey: "features.riskD",
-  },
-  {
-    icon: ShoppingBag,
-    titleKey: "features.commerce",
-    descKey: "features.commerceD",
-  },
-  {
-    icon: LineChart,
-    titleKey: "features.analytics",
-    descKey: "features.analyticsD",
-  },
-  {
-    icon: Code2,
-    titleKey: "features.developers",
-    descKey: "features.developersD",
-  },
-];
+              <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+                Infraestrutura de pagamentos desenhada para precisão operacional.
+              </h1>
 
-function FeaturesGrid() {
-  const t = useT();
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary">
-            Platform
-          </Badge>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("features.title")}
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            {t("features.subtitle")}
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.titleKey} delay={(i % 3) * 0.06}>
-              <GradientBorder className="h-full">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  className="group flex h-full flex-col rounded-xl bg-card/50 p-6 backdrop-blur-xl"
-                >
-                  <div className="mb-4 grid size-11 place-items-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-inset ring-primary/20">
-                    <f.icon className="size-5" />
-                  </div>
-                  <h3 className="text-base font-semibold text-foreground">
-                    {t(f.titleKey)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {t(f.descKey)}
-                  </p>
-                  <div className="mt-4 flex items-center text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                    Learn more <ChevronRight className="size-3.5" />
-                  </div>
-                </motion.div>
-              </GradientBorder>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Security
-// ----------------------------------------------------------------------------
-
-const SECURITY_PILLARS = [
-  {
-    icon: CreditCard,
-    titleKey: "security.pci",
-    descKey: "security.pciD",
-  },
-  {
-    icon: ShieldCheck,
-    titleKey: "security.soc",
-    descKey: "security.socD",
-  },
-  {
-    icon: Gauge,
-    titleKey: "security.uptime",
-    descKey: "security.uptimeD",
-  },
-];
-
-function SecuritySection() {
-  const t = useT();
-  return (
-    <section className="relative overflow-hidden py-16 sm:py-24">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary">
-            <ShieldCheck className="size-3.5" />
-            Trust & compliance
-          </Badge>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("security.title")}
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            {t("security.subtitle")}
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {SECURITY_PILLARS.map((p, i) => (
-            <Reveal key={p.titleKey} delay={i * 0.08}>
-              <GlowCard glow className="relative h-full overflow-hidden p-6">
-                <div className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-primary/15 blur-2xl" />
-                <div className="relative">
-                  <div className="mb-4 grid size-12 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/30">
-                    <p.icon className="size-[22px]" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {t(p.titleKey)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {t(p.descKey)}
-                  </p>
-                </div>
-              </GlowCard>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Testimonials
-// ----------------------------------------------------------------------------
-
-const TESTIMONIALS = [
-  {
-    quoteKey: "t1.quote",
-    authorKey: "t1.author",
-    roleKey: "t1.role",
-    initials: "LF",
-  },
-  {
-    quoteKey: "t2.quote",
-    authorKey: "t2.author",
-    roleKey: "t2.role",
-    initials: "CD",
-  },
-  {
-    quoteKey: "t3.quote",
-    authorKey: "t3.author",
-    roleKey: "t3.role",
-    initials: "MB",
-  },
-];
-
-function Testimonials() {
-  const t = useT();
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/10 text-primary">
-            Customers
-          </Badge>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("testimonials.title")}
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {TESTIMONIALS.map((tm, i) => (
-            <Reveal key={tm.authorKey} delay={i * 0.08}>
-              <GlowCard className="flex h-full flex-col p-6">
-                <Quote className="size-7 text-primary/40" />
-                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/90">
-                  "{t(tm.quoteKey)}"
-                </p>
-                <div className="mt-6 flex items-center gap-3">
-                  <Avatar className="size-9 ring-1 ring-inset ring-primary/30">
-                    <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
-                      {tm.initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {t(tm.authorKey)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t(tm.roleKey)}</p>
-                  </div>
-                </div>
-              </GlowCard>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Section: Final CTA
-// ----------------------------------------------------------------------------
-
-function FinalCTA() {
-  const { setAppView } = useUi();
-  const t = useT();
-  return (
-    <section className="px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal className="mx-auto max-w-5xl">
-        <GradientBorder className="relative overflow-hidden rounded-3xl">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/20 via-card/60 to-background/40 px-6 py-14 text-center backdrop-blur-xl sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute -top-24 left-1/2 size-[460px] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" />
-            <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-            <div className="relative">
-              <Badge
-                variant="outline"
-                className="mb-5 border-primary/30 bg-background/40 text-primary backdrop-blur"
-              >
-                <Rocket className="size-3.5" />
-                Get started in minutes
-              </Badge>
-              <h2 className="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
-                {t("cta.title")}
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-pretty text-muted-foreground">
-                {t("cta.subtitle")}
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Orquestração de pagamentos, checkout hospedado, ledger multi-moeda e webhooks assinados sob uma única API REST em{" "}
+                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+                  api.xpay.expert
+                </code>
+                .
               </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Button
-                  size="lg"
-                  onClick={() => setAppView("login")}
-                  className="glow-blue h-12 px-8 text-sm"
-                >
-                  {t("cta.button")}
-                  <ArrowRight className="size-4" />
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button size="lg" onClick={() => setAppView("login")} className="gap-2">
+                  Acessar Painel Merchant
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  onClick={() => setAppView("login")}
-                  className="h-12 border-border/70 bg-background/40 px-8 text-sm backdrop-blur"
-                >
-                  {t("cta.secondary")}
+                <Button size="lg" variant="outline" asChild className="gap-2">
+                  <a href="/doc">
+                    Documentação API
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </Button>
               </div>
-            </div>
-          </div>
-        </GradientBorder>
-      </Reveal>
-    </section>
-  );
-}
+            </motion.div>
 
-// ----------------------------------------------------------------------------
-// Footer
-// ----------------------------------------------------------------------------
-
-type FooterLink = string | { key: string };
-const FOOTER_COLS: { titleKey: string; links: FooterLink[] }[] = [
-  {
-    titleKey: "footer.product",
-    links: ["Payments", "Wallets & FX", "Treasury", "Risk Engine", "Commerce", "Analytics"],
-  },
-  {
-    titleKey: "footer.developers",
-    links: ["Documentation", "API Reference", "SDKs", "Webhooks", "API Explorer", "Status"],
-  },
-  {
-    titleKey: "footer.company",
-    links: ["About", "Customers", "Careers", "Press", "Partners", "Contact"],
-  },
-  {
-    titleKey: "footer.resources",
-    links: ["Blog", "Guides", "Help Center", "Community", "Changelog", "Roadmap"],
-  },
-  {
-    titleKey: "footer.legal",
-    links: [
-      { key: "footer.terms" },
-      { key: "footer.privacy" },
-      { key: "footer.compliance" },
-      { key: "footer.security" },
-      "DPA",
-      "Licenses",
-    ],
-  },
-];
-
-function Footer() {
-  const t = useT();
-  return (
-    <footer className="mt-auto border-t border-border/60 bg-background/60">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-6">
-          <div className="col-span-2">
-            <BrandLogo />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {t("footer.tagline")}
-            </p>
-            <div className="mt-5 flex items-center gap-2">
-              {[Twitter, Github, Linkedin, Globe2].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="grid size-9 place-items-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                >
-                  <Icon className="size-4" />
-                </a>
+            {/* Architectural Spec Strip (Factual, zero invented metrics) */}
+            <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+              {[
+                { label: "API Core", value: "REST v1", sub: "api.xpay.expert" },
+                { label: "Checkout Hospedado", value: "Hosted & Embed", sub: "checkout.xpay.expert" },
+                { label: "Cofre de Provedores", value: "AES-256-GCM", sub: "Chaves isoladas" },
+                { label: "Webhooks", value: "HMAC-SHA256", sub: "Entrega assinada" },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-card px-4 py-4 sm:px-5">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    {spec.label}
+                  </p>
+                  <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground sm:text-base">
+                    {spec.value}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{spec.sub}</p>
+                </div>
               ))}
             </div>
           </div>
+        </section>
 
-          {FOOTER_COLS.map((col) => (
-            <div key={col.titleKey}>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                {t(col.titleKey)}
-              </h4>
-              <ul className="mt-4 space-y-2.5">
-                {col.links.map((l, i) => {
-                  const label = typeof l === "string" ? l : t(l.key);
+        {/* Interactive Payment Orchestration Lifecycle */}
+        <section id="architecture" className="border-b border-border bg-background py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                01 / Arquitetura de Orquestração
+              </p>
+              <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Ciclo completo do pagamento, do checkout ao ledger.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Selecione cada etapa abaixo para inspecionar o fluxo real executado pela infraestrutura XPAY.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {/* Stage Selector List */}
+              <div className="flex flex-col gap-2 lg:col-span-5" role="tablist" aria-label="Etapas de orquestração">
+                {ORCHESTRATION_STAGES.map((stage, idx) => {
+                  const isActive = idx === activeStageIdx;
+                  const Icon = stage.icon;
                   return (
-                    <li key={i}>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    <button
+                      key={stage.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveStageIdx(idx)}
+                      className={cn(
+                        "group relative flex items-start gap-3.5 rounded-lg border px-4 py-3.5 text-left transition-colors",
+                        isActive
+                          ? "border-emerald-600/50 bg-card shadow-xs dark:border-emerald-500/50"
+                          : "border-border bg-card/50 hover:bg-card"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold",
+                          isActive
+                            ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                            : "border-border bg-muted text-muted-foreground"
+                        )}
                       >
-                        {label}
-                      </a>
-                    </li>
+                        {stage.step}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-foreground">
+                            {stage.title}
+                          </span>
+                          <Icon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              isActive ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                            )}
+                          />
+                        </div>
+                        <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
+                          {stage.subtitle}
+                        </p>
+                      </div>
+                    </button>
                   );
                 })}
-              </ul>
+              </div>
+
+              {/* Technical Inspector Panel */}
+              <div className="lg:col-span-7">
+                <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+                  <div className="flex items-center justify-between border-b border-border bg-muted/40 px-5 py-3">
+                    <div className="flex items-center gap-2 font-mono text-xs text-foreground">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                      <span>{activeStage.subtitle}</span>
+                    </div>
+                    <span className="rounded border border-emerald-600/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                      {activeStage.badge}
+                    </span>
+                  </div>
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeStage.id}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2, ease: EASE_ARCH }}
+                      className="flex flex-1 flex-col justify-between p-5 sm:p-6"
+                    >
+                      <div>
+                        <h3 className="text-base font-semibold text-foreground">
+                          {activeStage.step}. {activeStage.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {activeStage.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-4">
+                        <pre className="font-mono text-xs leading-relaxed text-slate-200">
+                          <code>{activeStage.payload}</code>
+                        </pre>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
+        </section>
 
-        <Separator className="my-8" />
+        {/* Honest Payment Methods Matrix */}
+        <section id="methods" className="border-b border-border bg-card py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  02 / Rotas de Pagamento
+                </p>
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  Cobertura global e local com transparência real.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Métodos habilitados por loja de acordo com a configuração do provedor e a moeda da sessão.
+                </p>
+              </div>
+            </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
-          <p>© 2026 {APP_NAME}, Inc. {t("footer.rights")}</p>
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-emerald-400" />
-              All systems operational
-            </span>
-            <span className="opacity-30">·</span>
-            <span>Made for the global economy</span>
-            <span className="opacity-30">·</span>
-            <span className="inline-flex items-center gap-1.5">
-              {t("footer.language")}
-              <LanguageSwitcher variant="full" />
-            </span>
+            <div className="mt-10 overflow-hidden rounded-lg border border-border">
+              <div className="hidden grid-cols-12 border-b border-border bg-muted/50 px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground sm:grid">
+                <div className="col-span-5">Método</div>
+                <div className="col-span-3">Região</div>
+                <div className="col-span-2">Moedas</div>
+                <div className="col-span-2 text-right">Disponibilidade</div>
+              </div>
+
+              <div className="divide-y divide-border bg-card">
+                {PAYMENT_RAILS.map((rail) => (
+                  <div
+                    key={rail.name}
+                    className="grid grid-cols-1 items-center gap-3 px-5 py-4 sm:grid-cols-12"
+                  >
+                    <div className="flex items-center gap-3 sm:col-span-5">
+                      <div className="flex h-9 min-w-[68px] items-center justify-center gap-1.5 rounded-md border border-border bg-white px-2.5 dark:bg-slate-900">
+                        <img
+                          src={rail.logo}
+                          alt={rail.name}
+                          className={cn(
+                            "h-4 w-auto max-w-[54px] object-contain",
+                            rail.darkLogo && "dark:hidden"
+                          )}
+                          draggable={false}
+                        />
+                        {rail.darkLogo && (
+                          <img
+                            src={rail.darkLogo}
+                            alt={rail.name}
+                            className="hidden h-4 w-auto max-w-[54px] object-contain dark:block"
+                            draggable={false}
+                          />
+                        )}
+                        {rail.secondaryLogo && (
+                          <img
+                            src={rail.secondaryLogo}
+                            alt=""
+                            aria-hidden
+                            className="h-4 w-auto max-w-[34px] object-contain"
+                            draggable={false}
+                          />
+                        )}
+                      </div>
+                      <span className="text-sm font-medium text-foreground">{rail.name}</span>
+                    </div>
+
+                    <div className="text-xs text-muted-foreground sm:col-span-3 sm:text-sm">
+                      {rail.region}
+                    </div>
+
+                    <div className="font-mono text-xs text-muted-foreground sm:col-span-2">
+                      {rail.currencies}
+                    </div>
+
+                    <div className="flex sm:col-span-2 sm:justify-end">
+                      {rail.status === "active" ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Ativo
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                          <Clock className="h-3.5 w-3.5" />
+                          Em breve
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Developer Experience */}
+        <section id="developers" className="border-b border-border bg-background py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  03 / Developer Experience
+                </p>
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  Uma API limpa, previsível e pronta para produção.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Integre checkout hospedado, checkout embarcado ou cobrança direta com respostas padronizadas, chaves por loja e documentação completa.
+                </p>
+
+                <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Base URL</span>
+                    <code className="font-mono text-xs text-foreground">
+                      https://api.xpay.expert/api/v1
+                    </code>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Checkout URL</span>
+                    <code className="font-mono text-xs text-foreground">
+                      https://checkout.xpay.expert
+                    </code>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Formato</span>
+                    <code className="font-mono text-xs text-foreground">JSON · UTF-8</code>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button asChild variant="outline" className="gap-1.5">
+                    <a href="/doc">
+                      Explorar Documentação
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" className="gap-1.5">
+                    <a href="/doc/checkout">Guia de Checkout</a>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-2.5">
+                    <div className="flex items-center gap-1">
+                      {CODE_LANGS.map((lang) => (
+                        <button
+                          key={lang.id}
+                          type="button"
+                          onClick={() => setActiveLang(lang.id)}
+                          className={cn(
+                            "rounded-md px-2.5 py-1 font-mono text-xs transition-colors",
+                            activeLang === lang.id
+                              ? "bg-emerald-500/15 text-emerald-400"
+                              : "text-slate-400 hover:text-slate-200"
+                          )}
+                        >
+                          {lang.label}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopySnippet}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-500 hover:text-white"
+                    >
+                      {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? "Copiado" : "Copiar"}
+                    </button>
+                  </div>
+                  <div className="overflow-x-auto p-5">
+                    <pre className="font-mono text-xs leading-relaxed text-slate-200">
+                      <code>{currentSnippet}</code>
+                    </pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Security & Institutional Trust */}
+        <section id="security" className="border-b border-border bg-card py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                04 / Segurança &amp; Isolamento
+              </p>
+              <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Controles de engenharia aplicados em cada camada.
+              </h2>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+              {SECURITY_CONTROLS.map((ctrl) => (
+                <div key={ctrl.code} className="bg-card p-6 sm:p-8">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                      {ctrl.code}
+                    </span>
+                    <Lock className="h-4 w-4 text-muted-foreground" />
+                  </div>
+                  <h3 className="mt-3 text-base font-semibold text-foreground">{ctrl.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {ctrl.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Direct Operational CTA */}
+        <section className="bg-background py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-border bg-card p-8 sm:flex-row sm:items-center sm:p-10">
+              <div className="max-w-xl">
+                <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground">
+                  Pronto para operar na infraestrutura XPAY?
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Acesse o console merchant para gerenciar lojas, chaves de API, webhooks e liquidações, ou fale com nossa equipe técnica.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button size="lg" onClick={() => setAppView("login")} className="gap-2">
+                  Entrar no Console
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="/support">Falar com Suporte</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Clean Architectural Footer */}
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-2">
+            <XPayLogo variant="full" size="sm" />
+            <p className="text-xs text-muted-foreground">
+              © 2026 XPay Expert · Modern Financial Infrastructure
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-muted-foreground">
+            <a href="/doc" className="hover:text-foreground">
+              Documentação
+            </a>
+            <a href="/support" className="hover:text-foreground">
+              Suporte
+            </a>
+            <a href="/admin" className="hover:text-foreground">
+              Admin
+            </a>
+            <a href={CONTACTS.email.url} className="hover:text-foreground">
+              {CONTACTS.email.address}
+            </a>
           </div>
         </div>
-      </div>
-    </footer>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Page
-// ----------------------------------------------------------------------------
-
-export default function LandingPage() {
-  return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <NavBar />
-      <main className="flex-1">
-        <Hero />
-        <TrustBar />
-        <StatsBand />
-        <PaymentMethods />
-        <DeveloperSection />
-        <FeaturesGrid />
-        <SecuritySection />
-        <Testimonials />
-        <FinalCTA />
-      </main>
-      <Footer />
+      </footer>
     </div>
   );
 }

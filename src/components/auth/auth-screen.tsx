@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { useAuth } from "@/stores/auth";
 import { useUi } from "@/stores/ui";
 import { z } from "zod";
@@ -46,19 +46,8 @@ type AuthMode = "login" | "register";
 function BrandedPanel() {
   const t = useT();
   return (
-    <div className="relative hidden overflow-hidden bg-background lg:flex lg:w-1/2">
-      <div className="absolute inset-0 bg-radial-blue" />
-      <div className="absolute inset-0 bg-grid mask-fade-b opacity-40" />
-      <motion.div
-        className="absolute left-[15%] top-[18%] h-64 w-64 rounded-full bg-primary/20 blur-3xl"
-        animate={{ y: [0, -20, 0], x: [0, 12, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-[12%] right-[12%] h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"
-        animate={{ y: [0, 18, 0], x: [0, -10, 0] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <div className="relative hidden overflow-hidden border-r border-border bg-card lg:flex lg:w-1/2">
+      <div className="absolute inset-0 bg-grid opacity-50" />
       <div className="relative z-10 flex flex-col justify-between p-12">
         <div className="flex items-center gap-2.5">
           <XPayLogo variant="full" size="md" />
