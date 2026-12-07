@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
   Search, Bell, Menu, X, ChevronDown, Sun, Moon, LogOut, User as UserIcon,
   Settings, CreditCard, Globe, Check, Command, Sparkles, PanelLeftClose,
@@ -227,7 +227,7 @@ function SidebarBody({
   );
 }
 
-function TopBar({ onMenu, onXpiaOpen }: { onMenu: () => void; onXpiaOpen: () => void }) {
+function TopBar({ onMenu, onXpiaOpen, onNavigate }: { onMenu: () => void; onXpiaOpen: () => void; onNavigate: (viewId: string) => void }) {
   const { theme, setTheme } = useTheme();
   const user = useAuth((s) => s.user);
   const logout = useAuth((s) => s.logout);
@@ -295,11 +295,11 @@ function TopBar({ onMenu, onXpiaOpen }: { onMenu: () => void; onXpiaOpen: () => 
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem><UserIcon className="mr-2 h-4 w-4" /> {t("shell.profile")}</DropdownMenuItem>
-            <DropdownMenuItem><Settings className="mr-2 h-4 w-4" /> {t("nav.settings")}</DropdownMenuItem>
-            <DropdownMenuItem><CreditCard className="mr-2 h-4 w-4" /> {t("shell.billing")}</DropdownMenuItem>
-            <DropdownMenuItem><ShieldCheck className="mr-2 h-4 w-4" /> {t("shell.security")}</DropdownMenuItem>
-            <DropdownMenuItem><LifeBuoy className="mr-2 h-4 w-4" /> {t("nav.support")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate("settings")}><UserIcon className="mr-2 h-4 w-4" /> {t("shell.profile")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate("settings")}><Settings className="mr-2 h-4 w-4" /> {t("nav.settings")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate("finance-payouts")}><CreditCard className="mr-2 h-4 w-4" /> {t("shell.billing")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate("settings")}><ShieldCheck className="mr-2 h-4 w-4" /> {t("shell.security")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate("support")}><LifeBuoy className="mr-2 h-4 w-4" /> {t("nav.support")}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-rose-400 focus:text-rose-400" onClick={() => { logout(); toast.success(t("shell.signedOut")); }}>
               <LogOut className="mr-2 h-4 w-4" /> {t("shell.signout")}
@@ -354,10 +354,10 @@ function CommandPalette({
           </CommandGroup>
         ))}
         <CommandGroup heading={t("cmd.quickActions")}>
-          <CommandItem onSelect={() => { toast.success(t("cmd.exportPayments"), { description: "CSV will be emailed when ready." }); setCommandOpen(false); }}>
-            <ExternalLink className="mr-2 h-4 w-4" /> {t("cmd.exportPayments")}
+          <CommandItem onSelect={() => { onSelect("payments"); setCommandOpen(false); }}>
+            <ExternalLink className="mr-2 h-4 w-4" /> {t("nav.payments")}
           </CommandItem>
-          <CommandItem onSelect={() => { toast.success(t("cmd.createLink")); setCommandOpen(false); }}>
+          <CommandItem onSelect={() => { onSelect("payment-links"); setCommandOpen(false); }}>
             <Plus className="mr-2 h-4 w-4" /> {t("cmd.createLink")}
           </CommandItem>
         </CommandGroup>
@@ -370,16 +370,6 @@ function NotificationsPanel() {
   const notificationsOpen = useUi((s) => s.notificationsOpen);
   const setNotificationsOpen = useUi((s) => s.setNotificationsOpen);
   const t = useT();
-  const notifications = [
-    { id: 1, title: "Large payout approved", desc: "€48,200.00 to Acme Ltd", time: "2m ago", type: "success" },
-    { id: 2, title: "Risk alert: velocity rule", desc: "Card ending 4821 — 14 attempts in 60s", time: "18m ago", type: "warning" },
-    { id: 3, title: "New webhook delivery failed", desc: "https://api.merchant.io/xp/events", time: "1h ago", type: "error" },
-    { id: 4, title: "Monthly statement ready", desc: "November 2025 statement available", time: "3h ago", type: "info" },
-    { id: 5, title: "KYC approved", desc: "Vertex Commerce is now verified", time: "5h ago", type: "success" },
-  ];
-  const dot: Record<string, string> = {
-    success: "bg-emerald-400", warning: "bg-amber-400", error: "bg-rose-400", info: "bg-sky-400",
-  };
   return (
     <Sheet open={notificationsOpen} onOpenChange={setNotificationsOpen}>
       <SheetContent className="w-full border-border/60 bg-background/95 sm:max-w-md">
@@ -389,26 +379,19 @@ function NotificationsPanel() {
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4" />
               <h3 className="text-sm font-semibold">{t("shell.notifications")}</h3>
-              <Badge variant="secondary" className="text-[10px]">{notifications.length}</Badge>
             </div>
             <Button variant="ghost" size="icon" onClick={() => setNotificationsOpen(false)}>
               <X className="h-4 w-4" />
             </Button>
           </div>
-          <div className="scrollbar-thin flex-1 overflow-y-auto p-3">
-            {notifications.map((n) => (
-              <div key={n.id} className="mb-1 flex gap-3 rounded-lg p-3 transition hover:bg-muted/50">
-                <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", dot[n.type])} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-foreground">{n.title}</p>
-                  <p className="text-xs text-muted-foreground">{n.desc}</p>
-                  <p className="mt-1 text-[10px] text-muted-foreground/70">{n.time}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="border-t border-border/60 p-3">
-            <Button variant="outline" className="w-full" size="sm">{t("shell.markAllRead")}</Button>
+          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+            <div className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-muted/50 text-muted-foreground">
+              <Bell className="h-4 w-4" />
+            </div>
+            <p className="mt-3 text-sm font-medium text-foreground">Sem notificações pendentes</p>
+            <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
+              Alertas operacionais de pagamentos, liquidações e webhooks aparecerão aqui assim que ocorrerem na sua conta.
+            </p>
           </div>
         </div>
       </SheetContent>
@@ -458,7 +441,7 @@ export function DashboardShell({
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar onMenu={() => setSidebarOpen(true)} onXpiaOpen={() => setXpiaOpen(true)} />
+        <TopBar onMenu={() => setSidebarOpen(true)} onXpiaOpen={() => setXpiaOpen(true)} onNavigate={(v) => select(v as never)} />
         <main className="scrollbar-thin flex-1 overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div

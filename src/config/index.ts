@@ -101,7 +101,7 @@ export const adminNav: NavSection[] = [
     items: [
       { id: "admin-dashboard", label: "Overview", tKey: "nav.adminDashboard", icon: LayoutDashboard },
       { id: "admin-merchants", label: "Merchants", tKey: "nav.adminMerchants", icon: Building2 },
-      { id: "admin-kyc", label: "KYC Queue", tKey: "nav.adminKyc", icon: ScrollText, badge: "7" },
+      { id: "admin-kyc", label: "KYC Queue", tKey: "nav.adminKyc", icon: ScrollText },
       { id: "admin-treasury", label: "Treasury", tKey: "nav.adminTreasury", icon: Landmark },
       { id: "admin-revenue", label: "Revenue", tKey: "nav.adminRevenue", icon: Banknote },
     ],

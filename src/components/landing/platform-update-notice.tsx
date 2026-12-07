@@ -1,108 +1,162 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, Gauge, Sparkles, X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { X, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useUi } from "@/stores/ui";
 
-const STORAGE_KEY = "XPay Expert-platform-update-2026-09-v1-dismissed";
+const STORAGE_KEY = "xpay:modal:mbway-bizum:v1";
 
+/**
+ * Official MB WAY & Bizum announcement modal.
+ * Uses official SIBS MB WAY (#DC291E / #111111) and Bizum (#05C3DD) brand vector assets
+ * from /public/brands/, with accessible focus management, ESC key close, and persistence.
+ */
 export function PlatformUpdateNotice() {
-  const [visible, setVisible] = React.useState(false);
+  const setAppView = useUi((s) => s.setAppView);
+  const [open, setOpen] = React.useState(false);
+  const closeBtnRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     try {
-      setVisible(sessionStorage.getItem(STORAGE_KEY) !== "1");
+      if (localStorage.getItem(STORAGE_KEY) === "dismissed") return;
     } catch {
-      setVisible(true);
+      // ignore storage errors
+    }
+    const timer = window.setTimeout(() => setOpen(true), 700);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const dismiss = React.useCallback(() => {
+    setOpen(false);
+    try {
+      localStorage.setItem(STORAGE_KEY, "dismissed");
+    } catch {
+      // ignore
     }
   }, []);
 
-  const close = () => {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Session storage may be unavailable; closing still works for this render.
-    }
-    setVisible(false);
-  };
-
-  if (!visible) return null;
+  React.useEffect(() => {
+    if (!open) return;
+    closeBtnRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dismiss();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, dismiss]);
 
   return (
-    <div
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="XPay Expert-platform-update-title"
-    >
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/10 bg-zinc-950 p-5 text-white shadow-2xl sm:p-7">
-        <div className="pointer-events-none absolute -right-14 -top-20 h-52 w-52 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-16 h-44 w-44 rounded-full bg-violet-500/15 blur-3xl" />
-
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Fechar aviso"
-          className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[2px]"
+          onClick={dismiss}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="xpay-iberia-modal-title"
+          aria-describedby="xpay-iberia-modal-desc"
         >
-          <X className="h-4 w-4" />
-        </button>
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+          >
+            {/* Top accent hairline */}
+            <div className="h-1 w-full bg-gradient-to-r from-emerald-600 via-lime-500 to-emerald-500" />
 
-        <div className="relative pr-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs font-semibold text-blue-200">
-            <Sparkles className="h-3.5 w-3.5" /> XPay Expert Platform Update
-          </div>
-
-          <h2 id="XPay Expert-platform-update-title" className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Novos fluxos API e infraestrutura de pagamentos em evolução.
-          </h2>
-
-          <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-300">
-            Estamos a expandir a Developer Platform com Store-scoped APIs, Checkout XPay, Native S2S, Stripe-compatible Direct, novos meios de pagamento e documentação técnica consolidada.
-          </p>
-
-          <div className="mt-5 rounded-2xl border border-amber-400/15 bg-amber-300/[0.07] p-4">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-300/10 text-amber-200">
-                <Gauge className="h-4 w-4" />
+            <div className="p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <span className="inline-flex items-center gap-2 rounded-md border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Portugal &amp; Espanha · EUR
+                </span>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={dismiss}
+                  aria-label="Fechar aviso"
+                  className="rounded-md p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-amber-100">Rails D0 · disponível no plano Premium</p>
-                <p className="mt-1 text-xs leading-5 text-zinc-400">
-                  Estruturas de liquidação operacional acelerada, sujeitas a elegibilidade, limites, risco, moeda e configuração do Merchant.
+
+              {/* Official Partner Brand Marks with proper clearspace */}
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <div className="flex h-24 items-center justify-center rounded-lg border border-border bg-white px-6 py-4 dark:bg-slate-900">
+                  <img
+                    src="/brands/mbway.svg"
+                    alt="MB WAY"
+                    className="h-11 w-auto object-contain dark:hidden"
+                    draggable={false}
+                  />
+                  <img
+                    src="/brands/mbway-dark.svg"
+                    alt="MB WAY"
+                    className="hidden h-11 w-auto object-contain dark:block"
+                    draggable={false}
+                  />
+                </div>
+                <div className="flex h-24 items-center justify-center rounded-lg border border-border bg-white px-6 py-4 dark:bg-slate-900">
+                  <img
+                    src="/brands/bizum.svg"
+                    alt="Bizum"
+                    className="h-8 w-auto object-contain"
+                    draggable={false}
+                  />
+                </div>
+              </div>
+
+              {/* Official Copy */}
+              <div className="mt-6">
+                <h2
+                  id="xpay-iberia-modal-title"
+                  className="text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+                >
+                  Novidade! Novas rotas de pagamento MB WAY e Bizum.
+                </h2>
+                <p
+                  id="xpay-iberia-modal-desc"
+                  className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                >
+                  Mais formas de pagar. Mais possibilidades de crescer.
+                </p>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  Orquestração unificada em EUR via Stripe Live para operações em Portugal e Espanha, com confirmação em tempo real e reconciliação automática no ledger XPAY.
                 </p>
               </div>
+
+              {/* Actions */}
+              <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <Button variant="outline" onClick={dismiss}>
+                  Fechar
+                </Button>
+                <Button
+                  onClick={() => {
+                    dismiss();
+                    setAppView("login");
+                  }}
+                  className="gap-1.5"
+                >
+                  Acessar Plataforma
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-            <a
-              href="https://docs.xpay.expert"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-100"
-            >
-              Explorar Developer Platform
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href="https://xpay.expert"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              Conhecer Rails D0 · Premium
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={close}
-            className="mt-4 text-xs font-medium text-zinc-500 transition hover:text-zinc-300"
-          >
-            Continuar para a XPay Expert
-          </button>
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
+
+export default PlatformUpdateNotice;
