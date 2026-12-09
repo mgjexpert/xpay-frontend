@@ -143,8 +143,8 @@ export default function FinanceReleasesPage() {
         }
       />
 
-      <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-300">
-        As datas são previsões informativas por moeda. Não existe conversão automática entre EUR, BRL, GBP ou PLN. A disponibilização e os payouts permanecem sujeitos à validação operacional da XPay Expert.
+      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-4 py-3 text-xs text-emerald-700 dark:text-emerald-300">
+        Previsão de liberação calculada em <strong>D+3 dias úteis</strong> (excluindo fins de semana e feriados oficiais da Europa e do Brasil). A disponibilização e os payouts são processados de forma <strong>manual</strong> mediante validação operacional da XPay Expert.
       </div>
 
       {isLoading ? (
@@ -229,8 +229,8 @@ export default function FinanceReleasesPage() {
                           <p className="font-mono text-[10px] text-muted-foreground">{r.storeCode || "—"}</p>
                         </div>
                       </TableCell>
-                      <TableCell className="text-right font-mono text-xs font-semibold tabular-nums text-emerald-400">
-                        {formatCurrency(r.amount, cur)}
+                      <TableCell className="text-right font-mono text-xs font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                        {formatCurrency(Number(r.amount ?? r.net ?? 0), cur)}
                       </TableCell>
                       <TableCell className="text-right font-mono text-xs tabular-nums">
                         {r.movementCount}

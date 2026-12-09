@@ -211,7 +211,16 @@ export const products = {
 };
 
 export const stores = {
-  list: () => requestData<Store[]>({ url: "stores", method: "GET" }),
+  list: async (): Promise<Store[]> => {
+    const res = await requestData<Store[] | { items?: Store[]; stores?: Store[] }>({
+      url: "stores",
+      method: "GET",
+    });
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.items)) return res.items;
+    if (res && Array.isArray(res.stores)) return res.stores;
+    return [];
+  },
 };
 
 export const paymentLinks = {

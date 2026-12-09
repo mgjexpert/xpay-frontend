@@ -13,12 +13,27 @@ import type {
   WebhookV2,
 } from "@/types/vnext";
 
+function unwrapArray<T>(res: unknown, keys: string[]): T[] {
+  if (Array.isArray(res)) return res as T[];
+  if (res && typeof res === "object") {
+    const obj = res as Record<string, unknown>;
+    for (const k of keys) {
+      if (Array.isArray(obj[k])) return obj[k] as T[];
+    }
+  }
+  return [];
+}
+
 export const storeControlApi = {
-  list: () =>
-    requestData<StoreControlItem[]>({
+  list: async (): Promise<StoreControlItem[]> => {
+    const res = await requestData<
+      StoreControlItem[] | { items?: StoreControlItem[]; stores?: StoreControlItem[] }
+    >({
       url: "store-control/stores",
       method: "GET",
-    }),
+    });
+    return unwrapArray<StoreControlItem>(res, ["items", "stores"]);
+  },
 
   integration: (storeId: string) =>
     requestData<StoreIntegration>({
@@ -60,12 +75,16 @@ export const paymentMethodsApi = {
 };
 
 export const webhooksV2Api = {
-  list: (storeId?: string) =>
-    requestData<WebhookV2[]>({
+  list: async (storeId?: string): Promise<WebhookV2[]> => {
+    const res = await requestData<
+      WebhookV2[] | { items?: WebhookV2[]; webhooks?: WebhookV2[] }
+    >({
       url: "webhooks/v2",
       method: "GET",
       params: storeId ? { storeId } : undefined,
-    }),
+    });
+    return unwrapArray<WebhookV2>(res, ["items", "webhooks"]);
+  },
 
   create: (payload: CreateWebhookV2Payload) =>
     requestData<CreateWebhookV2Result>({

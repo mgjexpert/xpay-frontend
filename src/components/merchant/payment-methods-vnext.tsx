@@ -475,8 +475,8 @@ export default function PaymentMethodsVNextPage() {
 
   const stripeStores = React.useMemo(
     () => stores.filter((store) =>
-      store.integration.runtimeGeneration === "VNEXT" &&
-      store.integration.provider?.type?.toLowerCase() === "stripe"
+      store.integration?.runtimeGeneration === "VNEXT" &&
+      store.integration?.provider?.type?.toLowerCase() === "stripe"
     ),
     [stores]
   );

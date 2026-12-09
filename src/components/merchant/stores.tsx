@@ -27,7 +27,7 @@ function CheckoutBrandingManager() {
   const qc = useQueryClient();
   const { data: stores = [], isLoading } = useStoreControl();
   const orchestratedStores = React.useMemo(
-    () => stores.filter((store) => store.integration.processingMode === "ORCHESTRATED"),
+    () => stores.filter((store) => store.integration?.processingMode === "ORCHESTRATED"),
     [stores]
   );
   const [storeId, setStoreId] = React.useState("");

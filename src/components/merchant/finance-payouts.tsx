@@ -83,8 +83,8 @@ export default function FinancePayoutsPage() {
         }
       />
 
-      <div className="rounded-lg border border-border/60 bg-card/40 px-4 py-3 text-xs text-muted-foreground">
-        A moeda selecionada filtra os extratos sem converter valores. Não são somadas moedas diferentes sem uma operação de câmbio explícita.
+      <div className="rounded-lg border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
+        Os payouts são <strong>manuais</strong> e seguem o calendário de liberação <strong>D+3 dias úteis</strong> (excluindo fins de semana e feriados da Europa e do Brasil). A moeda selecionada filtra os extratos sem conversão automática.
       </div>
 
       {/* Payout Requests panel — hidden when feature disabled, non-blocking */}

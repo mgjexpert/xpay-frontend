@@ -98,8 +98,8 @@ export default function StoresVNextPage() {
   }, [financeData]);
 
   const active = stores.filter((s) => s.status === "active").length;
-  const observed = stores.filter((s) => s.integration.processingMode === "OBSERVED").length;
-  const vnext = stores.filter((s) => s.integration.runtimeGeneration === "VNEXT").length;
+  const observed = stores.filter((s) => s.integration?.processingMode === "OBSERVED").length;
+  const vnext = stores.filter((s) => s.integration?.runtimeGeneration === "VNEXT").length;
 
   if (isError) {
     return (
